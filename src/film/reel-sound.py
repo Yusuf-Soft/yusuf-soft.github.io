@@ -1,4 +1,4 @@
-"""Music and effects for one reel: python reel-sound.py store|booking|system|tour
+"""Music and effects for one reel: python reel-sound.py store|booking|system|tour|email
 Four reels, four kinds of music: a bright shop groove, a slow bossa for people on their way, a machine that wakes up, and a whistled walk.
 The instruments, effects and final mix come from sound.py; the notes here are written for these reels."""
 import os, sys
@@ -102,4 +102,29 @@ def tour():                                                                     
     for k, l in T['lines'].items(): fx(pop(380), l['words'][0]['t'] - .1, .9, -.3)
     fx(slam(), W('yours', 3) - .05, 1.1); fx(chime('G5', 'C6', 'E6'), W('yours', 3), 1.1); [fx(tick_(1900), W('type', 1) + i * .09, 1.2) for i in range(10)]; fx(chime('C6', 'G6'), W('type', 7), 1.1); [fx(pop(300 + i * 40), W('change', i), .7) for i in (2, 3, 5)]; [fx(click(), t, 1.3) for t in (W('press', 9), W('price', 5) - .2, W('price', 6) - .1, W('price', 7), W('save', 3) + .1, W('save', 7) + .2, W('talk', 2) + .1, W('talk', 5), W('talk', 12))]
     fx(whoosh(), W('talk', 16) - .3, .9); fx(creak(.35), A('end') - .3, .8, .2); fx(chime('E5', 'G5', 'C6'), W('end', 3), 1.1)
+def email():                                                                    # one guitar, close up; it turns sneaky inside the office and opens when the letter lands
+    CH = ['F2 A3 C4 E4', 'E2 G3 B3 D4', 'D2 F3 A3 C4', 'C2 G3 B3 E4']; off, me, end_ = beat(A('who')), beat(W('me', 6)), beat(A('end')); PK = (0, 2, 1, 3, 2, 1, 3, 2); brush = lambda: filt(noise(.2), 'bandpass', [2200, 7800]) * np.exp(-tm(.2) * 16) * np.minimum(1, tm(.2) * 60) * .1
+    def pick(full):
+        def f(i, s, at, left):
+            for q in range(8): at(q / 2, note(GT, s[PK[q]] + (12 if PK[q] == 0 else 0), .95 * B, .9 + .15 * (q % 4 == 0)), 1.15, -.25 + .06 * PK[q], .28)
+            at(0, note(GT, s[0], 2.6 * B, .95), 1., 0, .2)
+            if full:
+                [at(p, brush(), 1.5 if p % 2 else .8, .2, .2) for p in range(4)]; [at(p + .5, shaker(), .6, .35) for p in range(4)]; [at(p, kick, .55) for p in (0, 2.5)]; [at(p, snap_(), .45, -.15, .35) for p in (1, 3)]
+                [at(p, bass(s[0] + o, d * B, 1), .75, 0, .04) for p, o, d in ((0, 0, 1.4), (1.5, 7, .45), (2, 12, 1.2), (3.5, 7, .4))]; [at(0, tone(m + 12, 3.7 * B, 'keys'), .4, .3, .45) for m in s[1:]]
+        return f
+    def sneak(i, s, at, left):                                                  # tiptoe through the building, a clock on the wall
+        for p, o in ((0, 0), (1, 3), (1.5, 6), (2, 7), (3, 6), (3.5, 3)): at(p, tone(50 + T['key'] + o, .34, 'pizz'), 1.7, -.2, .22)
+        for p in range(4): at(p, tick_(1250 if p % 2 else 900), 1.1, .4, .3)
+        at(2.5, tone(74 + T['key'] + (1 if i % 2 else 0), .3, 'pizz'), .9, .4, .4)
+    song(0, off, CH, pick(0)); song(off, me, ['D2'], sneak); song(me, END, CH, pick(1))
+    line([(0, 'E5', 1), (1, 'G5', .5), (1.5, 'A5', 2), (4, 'G5', 1), (5, 'E5', .5), (5.5, 'D5', 2), (8, 'C5', 1), (9, 'E5', .5), (9.5, 'F5', 2), (12, 'E5', 1), (13, 'D5', .5), (13.5, 'C5', 2.2)], me, END, 'keys', .85, .2, .45)
+    [fx(tick_(1700 + 300 * (i % 3)), .02 + i * .055, .7, -.1, .05) for i in range(8)]; fx(slam(), .3, .45)
+    [fx(paper(.2), W('not', i) - .1, 2.) for i in (1, 4)]; [fx(scratch(.22), W('not', i) + .04, 1.2) for i in (2, 5)]; fx(whoosh(), W('not', 6) - .2, .8); [fx(paper(.12), T['scenes'][k]['a'], 1.) for k in ('who', 'site')]
+    fx(whoosh(.6), W('who', 5) - .75, .9); fx(pop(300), W('who', 7), .9)
+    for k, t in enumerate((W('some', 0), W('pass', 1) + .05, W('pass', 4), W('pass', 6) + .1, W('pass', 7) + .15, W('pass', 8))): fx(slam(), t, .5 + .04 * k); fx(paper(.2), t - .2, 1.9, -.3 if k % 2 else .3)
+    fx(whoosh(.55), W('me', 6) - .55, 1.3); fx(slam(), W('me', 6), .6); fx(chime('A5', 'C6', 'E6'), W('me', 6) + .04, 1.2); fx(pop(420), W('me', 8), 1.1)
+    for i in (0, 3, 6): fx(paper(.14), W('read', i) - .12, 1.6); fx(slam(), W('read', i) + .24, .5)
+    fx(scratch(.8), A('once') - .05, .55); fx(whoosh(.3), W('once', 5) - .22, 1.1); fx(chime('E5', 'A5'), W('once', 5) + .02, .9); fx(chime('A5', 'E6'), W('once', 8), 1.)
+    fx(scratch(.24), W('site', 5) - .02, 1.1); fx(click(), W('site', 5), 1.2); [fx(scratch(.15), W('site', 9) + i * .13, 1.3) for i in range(3)]; [fx(tick_(1500 + 260 * (i % 4)), W('site', 10) - .1 + i * .055, .85, .1, .05) for i in range(19)]
+    fx(whoosh(), T['scenes']['end']['a'] - .1, .8); [fx(tick_(1500 + 260 * (i % 4)), W('end', 2) + i * .045, .7, .1, .05) for i in range(16)]; fx(slam(), b_('end') + .1, .5); fx(chime('A5', 'C6', 'E6'), b_('end') + .14, 1.1)
 globals()[ID](); exec(compile(src[src.index('# ---------- one room'):], 'sound.py', 'exec'), globals())

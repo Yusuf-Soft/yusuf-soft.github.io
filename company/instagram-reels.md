@@ -1,4 +1,4 @@
-# Four reels: captions
+# Reels: captions
 
 ## 1. Online stores (reel-store)
 "How much is this?" You answer, and they're gone.
@@ -23,3 +23,9 @@ This is our website. And yes, it's a street.
 Every building is a real project. Press one and walk inside. Then type your business name and see your own site, get a price in three choices, or pick a free hour to talk to Yusuf, who builds it.
 Come in and look around. Link in bio.
 #webdesign #websitedesign #softwarecompany #interactivewebsite #yusufsoft
+
+## 5. Why my email is a Gmail (reel-email)
+Yes, my email is a Gmail. On purpose.
+Write to an info@ address and you never know who reads it. Write to me and it lands in my own inbox. I read it, I answer it, and I'm the one who builds it. So you explain your idea once, to one person.
+Don't make it formal. Just tell me what's not working: yusufmoahmed42@gmail.com
+#smallbusiness #founder #softwarecompany #webdesign #yusufsoft

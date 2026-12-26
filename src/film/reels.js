@@ -160,7 +160,7 @@ async function start(id) {
   await document.fonts.load('800 60px Archivo'); await document.fonts.load('italic 700 60px Archivo'); await document.fonts.ready;
   await Promise.all([...Object.keys(T.shots).map(n => load('sh-' + n, R + 'shots/' + n + '.jpg')), load('plain-1', A + 'sample/shop.webp'), ...'shop interior company trip food clinic school'.split(' ').map(n => load('m-' + n, A + 'sample/' + n + '.webp')), ...'p1 p2 p3'.split(' ').map(n => load(n, A + 'sample/' + n + '.webp')), ...'plain plot tuk skyline arrow robot flaunt alamein sakkary1958 cadeau tree lamp cat moon sun'.split(' ').map(n => load(n, A + 'scene/' + n + '.webp')), ...'stride stand coffee plan lost understand'.split(' ').map(n => load(n, A + 'cast/' + n + '.webp')), load('window', A + 'art/window.webp')]);
   { const k = sheet(768, 512), g = k.getContext('2d'); g.fillStyle = PAPER; g.fillRect(0, 0, 768, 512); const i = IM.understand; g.drawImage(i, 180, 20, 420, 420 * i.height / i.width); IM.coach = k; }
-  GRAIN = [1, 2, 3].map(s => { const k = sheet(256, 256), g = k.getContext('2d'), d = g.createImageData(256, 256); for (let i = 0; i < 65536; i++) { const v = 255 - Math.floor(rnd(i * .37 + s * 91) * 20); d.data.set([v, v, v, 255], i * 4); } g.putImageData(d, 0, 0); return k; }); ME.setup(); return T.length;
+  GRAIN = [1, 2, 3].map(s => { const k = sheet(256, 256), g = k.getContext('2d'), d = g.createImageData(256, 256); for (let i = 0; i < 65536; i++) { const v = 255 - Math.floor(rnd(i * .37 + s * 91) * 20); d.data.set([v, v, v, 255], i * 4); } g.putImageData(d, 0, 0); return k; }); await ME.setup(); return T.length;
 }
 
 // ---------- the four covers. Everything that matters sits between y 260 and 1660: the profile grid shows only the middle ----------

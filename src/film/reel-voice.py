@@ -1,4 +1,4 @@
-"""Cuts one reel's lines out of the long recording and lays them on the beat.  reel-voice.py store|booking|system|tour"""
+"""Cuts one reel's lines out of the long recording and lays them on the beat.  reel-voice.py store|booking|system|tour|email"""
 import difflib, json, os, re, subprocess, sys
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
@@ -7,7 +7,7 @@ C = json.load(open(os.path.join(HERE, 'reels.json'), encoding='utf-8'))[ID]; OUT
 norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower()); H = []
 for w, a, b in json.load(open(os.path.join(R, f"heard-{C['take']}.json"))):
     n = norm(w); H += [(n, a, b)] if n else []
-full = np.frombuffer(subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', os.path.join(R, 'recording.m4a'), '-af', 'highpass=f=70,afftdn=nr=8:nf=-55', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, '<f4').astype(float)
+full = np.frombuffer(subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', os.path.join(R, C.get('file', 'recording.m4a')), '-af', 'highpass=f=70,afftdn=nr=8:nf=-55', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, '<f4').astype(float)
 env = np.sqrt(np.convolve(full ** 2, np.ones(720) / 720, 'same')); want = [(k, w) for k, s in C['lines'] for w in s.split()]; t0 = [None] * len(want); t1 = [None] * len(want)
 for a, b, m in difflib.SequenceMatcher(None, [norm(w) for _, w in want], [h[0] for h in H], autojunk=False).get_matching_blocks():
     for q in range(m): t0[a + q], t1[a + q] = H[b + q][1], H[b + q][2]

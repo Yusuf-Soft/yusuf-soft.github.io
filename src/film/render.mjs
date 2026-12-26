@@ -1,5 +1,5 @@
 // Draws the film. node src/film/render.mjs h|v            the whole film (four parts at once), then joins it to the sound
-//                node src/film/render.mjs store|booking|system|tour   one of the four reels, from reels.js
+//                node src/film/render.mjs store|booking|system|tour|email   one of the reels, from reels.js
 //                node src/film/render.mjs store cover    the picture shown before the reel plays
 //                node src/film/render.mjs h|v sheet 24   a page of 24 stills to look at      ... at 3.2 5.1   single stills
 import { chromium } from 'playwright'; import { spawn, execFileSync } from 'node:child_process'; import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { writeFileSync, existsSync } from 'node:fs'; import path from 'node:path';
