@@ -126,7 +126,7 @@ We are in Cairo, Egypt. Meetings are online, so a client can be anywhere, and on
 
 ### Flaunt Cosmetics
 
-Eye makeup. Shopify. One brand, two countries, two shops. Our part: website, ongoing care and search work. https://yusuf-mohamed0.github.io/yusuf-soft/work/flaunt/
+Eye makeup. Shopify. One brand, two countries, two shops. Our part: website, ongoing care and search work. https://yusuf-soft.github.io/work/flaunt/
 - Three steps, shown on an eye: Stamp, connect, perfect. Press a step and see it done.
 - Choose the shade: Real shade names on the card, changed in one press.
 - A product page that teaches: Features, how to use it, ingredients and delivery in four tabs.
@@ -136,7 +136,7 @@ Eye makeup. Shopify. One brand, two countries, two shops. Our part: website, ong
 
 ### Caravanserai
 
-Handmade homeware. Shopify. A shop that thinks in rooms, not in shelves. Our part: website. https://yusuf-mohamed0.github.io/yusuf-soft/work/caravanserai/
+Handmade homeware. Shopify. A shop that thinks in rooms, not in shelves. Our part: website. https://yusuf-soft.github.io/work/caravanserai/
 - Shop the look: A styled corner, with the pieces in it ready to buy.
 - A lookbook you can buy from: Whole rooms, each with a list of what is in it.
 - Make an appointment: Showroom visit, design advice or custom furniture, with fifteen country codes.
@@ -146,19 +146,19 @@ Handmade homeware. Shopify. A shop that thinks in rooms, not in shelves. Our par
 
 ### LOAK
 
-Holistic design house. WordPress. A portfolio you browse by the kind of place. Our part: website and ongoing care. https://yusuf-mohamed0.github.io/yusuf-soft/work/loak/
+Holistic design house. WordPress. A portfolio you browse by the kind of place. Our part: website and ongoing care. https://yusuf-soft.github.io/work/loak/
 
 
 ### Boston Group
 
-Pharma and veterinary group. WordPress. A lobby that sends you to the right company. Our part: website, ongoing care and search work. https://yusuf-mohamed0.github.io/yusuf-soft/work/bostongroup/
+Pharma and veterinary group. WordPress. A lobby that sends you to the right company. Our part: website, ongoing care and search work. https://yusuf-soft.github.io/work/bostongroup/
 - One door for several companies: Medicine, animal care, food and farming, each explained and linked.
 - Apply for a job: Choose the company and years of experience, and add your profile.
 - News with films: Exhibitions and events, with the video in the article.
 
 ### Alamein
 
-Outdoor furniture. Shopify. Pick a chair, then find the set it belongs to. Our part: website, ongoing care and search work. https://yusuf-mohamed0.github.io/yusuf-soft/work/alamein/
+Outdoor furniture. Shopify. Pick a chair, then find the set it belongs to. Our part: website, ongoing care and search work. https://yusuf-soft.github.io/work/alamein/
 - Sorted by how you live: Outdoor, play, design and business, so a hotel and a parent each find their own door.
 - Sets with a price rule: Ten per cent off a piece, twenty when you buy three or more from the same set.
 - Four named collections: Wadi, Dahab, Sahel and Restoration, each with its own story and its own pieces.
@@ -168,7 +168,7 @@ Outdoor furniture. Shopify. Pick a chair, then find the set it belongs to. Our p
 
 ### Sakkary 1958
 
-Laser and CNC machines. Odoo. A machine catalogue that lives inside the company system. Our part: website. https://yusuf-mohamed0.github.io/yusuf-soft/work/sakkary1958/
+Laser and CNC machines. Odoo. A machine catalogue that lives inside the company system. Our part: website. https://yusuf-soft.github.io/work/sakkary1958/
 - Machines by brand: Bodor, Baykal, Weida and Karmetal, each with its own shelf.
 - Filter by kind: Machines, consumables and parts, with search inside the brand.
 - Best sellers with a basket: Heavy machines, as easy to order as a book.
@@ -178,7 +178,7 @@ Laser and CNC machines. Odoo. A machine catalogue that lives inside the company 
 
 ### Digital Champions
 
-Social-first agency. WordPress. An agency site that behaves like a stage. Our part: website. https://yusuf-mohamed0.github.io/yusuf-soft/work/digitalchampions/
+Social-first agency. WordPress. An agency site that behaves like a stage. Our part: website. https://yusuf-soft.github.io/work/digitalchampions/
 - A front page like a show: Moving lines, very large type, and the work one press away.
 - Four things they do: Strategy, brand, content and growth, revealed as you scroll.
 - A wall of work: Projects side by side, with their films.
@@ -187,7 +187,7 @@ Social-first agency. WordPress. An agency site that behaves like a stage. Our pa
 
 ### Santi Peccatori
 
-House of perfumery. Shopify. A perfume house drawn in black, white and red. Our part: website. https://yusuf-mohamed0.github.io/yusuf-soft/work/santi/
+House of perfumery. Shopify. A perfume house drawn in black, white and red. Our part: website. https://yusuf-soft.github.io/work/santi/
 - Tell us your Christmas miracle: Visitors write a small story and leave it there, with no name.
 - Drawings from the community: People drew the bottle and the wall shows what came back.
 - How to wear two scents: A layering guide that pairs one perfume with another, day and night.
@@ -197,7 +197,7 @@ House of perfumery. Shopify. A perfume house drawn in black, white and red. Our 
 
 ### CXperts
 
-Customer service teams. Next.js. Explaining an invisible service with one drawing. Our part: website. https://yusuf-mohamed0.github.io/yusuf-soft/work/cxperts/
+Customer service teams. Next.js. Explaining an invisible service with one drawing. Our part: website. https://yusuf-soft.github.io/work/cxperts/
 - Four services, one at a time: Press a service and the panel changes.
 - Your industry, your words: Healthcare, shops, hotels, technology and hiring.
 - Jobs, with the working day explained: Training, feedback and open roles.
@@ -207,7 +207,7 @@ Customer service teams. Next.js. Explaining an invisible service with one drawin
 
 ### Alma Cookware
 
-Pots and pans. Shopify. A cookware shop sorted by what the pan is made of. Our part: website. https://yusuf-mohamed0.github.io/yusuf-soft/work/alma/
+Pots and pans. Shopify. A cookware shop sorted by what the pan is made of. Our part: website. https://yusuf-soft.github.io/work/alma/
 - Three films on the front page: You see the pans working before you read a word.
 - Shop by material: Cast iron, stainless steel and ceramic each have a page that explains the difference.
 - Filters that stay out of the way: Price, stock and sorting open only when you need them.
@@ -217,7 +217,7 @@ Pots and pans. Shopify. A cookware shop sorted by what the pan is made of. Our p
 
 ### Skydive Pharaohs
 
-Jump booking. HTML, CSS and JavaScript. A booking that feels like the jump. Our part: design preview, bookings are simulated. https://yusuf-mohamed0.github.io/yusuf-soft/work/skydive-pharaohs/
+Jump booking. HTML, CSS and JavaScript. A booking that feels like the jump. Our part: design preview, bookings are simulated. https://yusuf-soft.github.io/work/skydive-pharaohs/
 - One decision on each screen: Eight chapters, from the plane door to a confirmed place, with a rail that shows where you are.
 - Four ways to fly: Tandem, full training, microlight and paramotor, each with the facts a beginner asks about.
 - Place, day and time together: Three drop zones, the next fourteen days and the free times, all on one screen.
@@ -232,7 +232,7 @@ Jump booking. HTML, CSS and JavaScript. A booking that feels like the jump. Our 
 
 ### The Fredo Theory
 
-Objects from recycled plastic. Shopify. Selling the idea and the vase together. Our part: website. https://yusuf-mohamed0.github.io/yusuf-soft/work/fredotheory/
+Objects from recycled plastic. Shopify. Selling the idea and the vase together. Our part: website. https://yusuf-soft.github.io/work/fredotheory/
 - A film beside the product: Press play and see the brand before you read the price.
 - Eleven colours on one product: Pick a colour and the photos follow.
 - 226 pieces, filtered: By colour, price and stock, with the number of results always shown.
@@ -242,7 +242,7 @@ Objects from recycled plastic. Shopify. Selling the idea and the vase together. 
 
 ### CSOG
 
-Society of obstetricians and gynaecologists. Odoo. A medical society with its doors open. Our part: website. https://yusuf-mohamed0.github.io/yusuf-soft/work/csog/
+Society of obstetricians and gynaecologists. Odoo. A medical society with its doors open. Our part: website. https://yusuf-soft.github.io/work/csog/
 - The society in one screen: Who they are, courses, events and how to join.
 - Four pillars: Education, research, knowledge and innovation.
 - The board: The people who lead the society, with their roles.
@@ -251,7 +251,7 @@ Society of obstetricians and gynaecologists. Odoo. A medical society with its do
 
 ### Hoffen
 
-Laboratory furniture. WordPress. For the engineer who has to choose the bench. Our part: website and ongoing care. https://yusuf-mohamed0.github.io/yusuf-soft/work/hoffen/
+Laboratory furniture. WordPress. For the engineer who has to choose the bench. Our part: website and ongoing care. https://yusuf-soft.github.io/work/hoffen/
 - The laboratory first: Real rooms fill the first screen, before any product code.
 - A page for each product family: Benches, worktops, cabinets, frames and fume hoods.
 - Expert answers: Real buying questions, answered at length.
@@ -260,7 +260,7 @@ Laboratory furniture. WordPress. For the engineer who has to choose the bench. O
 
 ### Cadeau Fleur
 
-Flowers and gifts. Shopify. A flower shop for people who are already late. Our part: website. https://yusuf-mohamed0.github.io/yusuf-soft/work/cadeau/
+Flowers and gifts. Shopify. A flower shop for people who are already late. Our part: website. https://yusuf-soft.github.io/work/cadeau/
 - Every occasion has a door: Birthday, sorry, get well, new baby and more. Choose the moment, not the flower.
 - Occasions across the year: More than twenty shelves, from Ramadan to graduation.
 - Boy or girl: The new baby shelf splits in one press.
@@ -270,7 +270,7 @@ Flowers and gifts. Shopify. A flower shop for people who are already late. Our p
 
 ### Edugistics
 
-School development. Odoo. From an empty plot to an open school. Our part: website. https://yusuf-mohamed0.github.io/yusuf-soft/work/edugistics/
+School development. Odoo. From an empty plot to an open school. Our part: website. https://yusuf-soft.github.io/work/edugistics/
 - Hundreds of school jobs: Filter by country, department and type, and by British, American or IB schools.
 - Courses to study alone or live: Accredited courses, sorted, with a certificate at the end.
 - Workshops and webinars: Filter by subject, skill and date.
@@ -280,7 +280,7 @@ School development. Odoo. From an empty plot to an open school. Our part: websit
 
 ### Boston Pharma
 
-Medicines and supplements. WordPress and WooCommerce. A medicine catalogue sorted by need. Our part: website, ongoing care and search work. https://yusuf-mohamed0.github.io/yusuf-soft/work/bostonpharma/
+Medicines and supplements. WordPress and WooCommerce. A medicine catalogue sorted by need. Our part: website, ongoing care and search work. https://yusuf-soft.github.io/work/bostonpharma/
 - 827 products, sorted: By price, by newest, by most wanted, and by dozens of medical groups.
 - Shop by need: Pregnancy, immunity, bones, heart. People look for a reason, not a name.
 - A health blog: Articles that explain the products and bring in new readers.
@@ -289,7 +289,7 @@ Medicines and supplements. WordPress and WooCommerce. A medicine catalogue sorte
 
 ### Celine & Erika
 
-Layered jewellery. Shopify. Jewellery sold the way it is worn. Our part: website. https://yusuf-mohamed0.github.io/yusuf-soft/work/celine/
+Layered jewellery. Shopify. Jewellery sold the way it is worn. Our part: website. https://yusuf-soft.github.io/work/celine/
 - Shop the whole stack: A photo of the full look, with the pieces ready to open.
 - Add from the shelf: Best sellers go into the bag without opening a page.
 - Filter by price and stock: And nine ways to sort.
@@ -299,14 +299,14 @@ Layered jewellery. Shopify. Jewellery sold the way it is worn. Our part: website
 
 ### Maat
 
-Sneakers chosen by chance. Shopify. A shop where you cannot choose the colour. Our part: website. https://yusuf-mohamed0.github.io/yusuf-soft/work/maat/
+Sneakers chosen by chance. Shopify. A shop where you cannot choose the colour. Our part: website. https://yusuf-soft.github.io/work/maat/
 - You do not choose the colour: Sixty, thirty or ten per cent. Balance decides, and that is the whole idea.
 - Only the size is yours: Eight sizes, one button, nothing else to think about.
 - The thinking behind it: The ancient idea of balance, told in a few lines.
 
 ### Earthowls
 
-Skin and body care. WordPress and WooCommerce. A skincare shelf you can almost smell. Our part: website and ongoing care. https://yusuf-mohamed0.github.io/yusuf-soft/work/earthowls/
+Skin and body care. WordPress and WooCommerce. A skincare shelf you can almost smell. Our part: website and ongoing care. https://yusuf-soft.github.io/work/earthowls/
 - Star products with their saving: The discount is on the card and the old price is beside the new one.
 - A wishlist: Keep things for later and come back to them.
 - Filters for price and stock: In stock and on sale are one press away.
@@ -316,7 +316,7 @@ Skin and body care. WordPress and WooCommerce. A skincare shelf you can almost s
 
 ### RazWays
 
-Wellness retreats. WordPress with its own theme. A retreat that starts before you pay. Our part: website. https://yusuf-mohamed0.github.io/yusuf-soft/work/razways/
+Wellness retreats. WordPress with its own theme. A retreat that starts before you pay. Our part: website. https://yusuf-soft.github.io/work/razways/
 - Every destination is a window: Thirteen places in tall windows. An open retreat shows its dates and price, the others say what is coming.
 - Day, usual and night light: Visitors choose the light they like to read in and the whole website changes with it.
 - Throw the stone: Think of what you are carrying, hold a stone, then throw it in the water. Nobody else asks a customer that.
@@ -334,12 +334,12 @@ Wellness retreats. WordPress with its own theme. A retreat that starts before yo
 
 ### Traffic
 
-Marketing agency. WordPress. A marketing agency with a podcast and a shop. Our part: website. https://yusuf-mohamed0.github.io/yusuf-soft/work/traffic/
+Marketing agency. WordPress. A marketing agency with a podcast and a shop. Our part: website. https://yusuf-soft.github.io/work/traffic/
 
 
 ### Two Emms
 
-Architecture and interiors. WordPress. The founders are on the wall, not in the footer. Our part: website and ongoing care. https://yusuf-mohamed0.github.io/yusuf-soft/work/twoemms/
+Architecture and interiors. WordPress. The founders are on the wall, not in the footer. Our part: website and ongoing care. https://yusuf-soft.github.io/work/twoemms/
 - Projects by type of place: Offices, shops, homes and concepts.
 - Twenty-two offices: Each opens into its own page of photos.
 - Shops and cafes: Sixteen places people may already know.
@@ -348,7 +348,7 @@ Architecture and interiors. WordPress. The founders are on the wall, not in the 
 
 ### Shada Homewear
 
-Loungewear. Shopify. A soft shop for soft clothes. Our part: website. https://yusuf-mohamed0.github.io/yusuf-soft/work/shada/
+Loungewear. Shopify. A soft shop for soft clothes. Our part: website. https://yusuf-soft.github.io/work/shada/
 - Shop by collection or by piece: Two ways in, for the browser and for someone who knows.
 - Quick choose: Choose your options on the shelf, without opening the page.
 - A size chart beside the sizes: Fewer wrong orders and fewer returns.
@@ -358,7 +358,7 @@ Loungewear. Shopify. A soft shop for soft clothes. Our part: website. https://yu
 
 ### FLEX
 
-Training for educators. WordPress. A course catalogue that feels like day one. Our part: website. https://yusuf-mohamed0.github.io/yusuf-soft/work/flex/
+Training for educators. WordPress. A course catalogue that feels like day one. Our part: website. https://yusuf-soft.github.io/work/flex/
 - Subjects as doors: Leadership, STEAM, exams and AI, each with a picture.
 - Meet the instructor: Experience and ratings on a page for each.
 - What the certificate means: A page that explains accredited training in plain words.
@@ -367,7 +367,7 @@ Training for educators. WordPress. A course catalogue that feels like day one. O
 
 ### Easycook
 
-Everyday kitchenware. Shopify. A pan you can choose in three taps. Our part: website. https://yusuf-mohamed0.github.io/yusuf-soft/work/easycook/
+Everyday kitchenware. Shopify. A pan you can choose in three taps. Our part: website. https://yusuf-soft.github.io/work/easycook/
 - Shop by what you cook in: Sets, pans, pots and trays are the first choice, with photos.
 - Quick view: Open a pan, choose a colour and add it without losing your place.
 - Filter, sort and switch the view: Stock and price filters, and a grid or a list, as you like.
@@ -377,12 +377,12 @@ Everyday kitchenware. Shopify. A pan you can choose in three taps. Our part: web
 
 ### Nouran A. Badawy
 
-Fitness coach. WordPress. A coach, a clock and a limited number of places. Our part: website and ongoing care. https://yusuf-mohamed0.github.io/yusuf-soft/work/nouran/
+Fitness coach. WordPress. A coach, a clock and a limited number of places. Our part: website and ongoing care. https://yusuf-soft.github.io/work/nouran/
 
 
 ### CLD
 
-Everyday menswear. Shopify. A loud window and a quiet checkout. Our part: website. https://yusuf-mohamed0.github.io/yusuf-soft/work/cld/
+Everyday menswear. Shopify. A loud window and a quiet checkout. Our part: website. https://yusuf-soft.github.io/work/cld/
 - Most wanted, in the first screen: The best pieces slide past with their saving on them.
 - Choose size on the card: Pick and add without leaving the front page.
 - A shirt page with the facts: Fabric, fit, sizes and how many are left.
@@ -392,7 +392,7 @@ Everyday menswear. Shopify. A loud window and a quiet checkout. Our part: websit
 
 ### Fluid
 
-Coffee bar, concept. HTML, CSS and JavaScript. A coffee bar that asks how you are. Our part: design preview with sample drinks. https://yusuf-mohamed0.github.io/yusuf-soft/work/fluid/
+Coffee bar, concept. HTML, CSS and JavaScript. A coffee bar that asks how you are. Our part: design preview with sample drinks. https://yusuf-soft.github.io/work/fluid/
 - The page is the cup: Real moving coffee fills the screen, follows your hand and changes colour as you go down.
 - How are you, really?: Five moods. Pick yours and it chooses the drink and repaints the page.
 - Pour your own: Eleven things to pour. Layers land in your order, and your invention gets a name and a price.
@@ -409,7 +409,7 @@ Coffee bar, concept. HTML, CSS and JavaScript. A coffee bar that asks how you ar
 
 ### Ads reporting
 
-Reports that build themselves. Python, SQLite, Meta Marketing API. The office where nobody stays late. Our part: internal tool. https://yusuf-mohamed0.github.io/yusuf-soft/work/ads-reporting/
+Reports that build themselves. Python, SQLite, Meta Marketing API. The office where nobody stays late. Our part: internal tool. https://yusuf-soft.github.io/work/ads-reporting/
 - Collects by itself: Campaigns, audiences and results from Facebook and Instagram.
 - Seventeen finished pages: Cover, summary, results, audience, pace and advice.
 - One report for all clients: A combined file for the manager, next to one for each client.
@@ -419,7 +419,7 @@ Reports that build themselves. Python, SQLite, Meta Marketing API. The office wh
 
 ### MyFinance
 
-A budget from bank messages. Python, HTML and JavaScript. A budget that reads your bank messages. Our part: open source, mit licence. https://yusuf-mohamed0.github.io/yusuf-soft/work/myfinance/
+A budget from bank messages. Python, HTML and JavaScript. A budget that reads your bank messages. Our part: open source, mit licence. https://yusuf-soft.github.io/work/myfinance/
 - Reads bank messages: Money in and out, sorted into twelve groups.
 - A plan in pounds: Income is shared into envelopes, with a limit for each week.
 - Excel and Word files: A full analysis, the plan for the month and a guide.
@@ -431,4 +431,4 @@ A budget from bank messages. Python, HTML and JavaScript. A budget that reads yo
 
 - Email: yusufmoahmed42@gmail.com
 - Phone: +201039191542
-- Book a call, Sunday to Thursday, 9 am to 6 pm Cairo time: https://yusuf-mohamed0.github.io/yusuf-soft/call/
+- Book a call, Sunday to Thursday, 9 am to 6 pm Cairo time: https://yusuf-soft.github.io/call/

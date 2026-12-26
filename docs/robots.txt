@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://yusuf-mohamed0.github.io/yusuf-soft/sitemap.xml
+Sitemap: https://yusuf-soft.github.io/sitemap.xml

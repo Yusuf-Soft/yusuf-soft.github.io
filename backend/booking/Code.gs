@@ -43,7 +43,7 @@ function doPost(e) {
 }
 function text(v, max) { return String(v == null ? '' : v).replace(/[\u0000-\u0008\u000b-\u001f]/g, '').trim().slice(0, max); }
 function cell(v) { return /^[=+\-@\t\r]/.test(v) ? "'" + v : v; }                                     // words stay words, never a formula
-var BASE = 'https://yusuf-mohamed0.github.io/yusuf-soft/';
+var BASE = 'https://yusuf-soft.github.io/';
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
 function add(tab, row) { book().getSheetByName(tab).appendRow(row.map(function (v) { return typeof v === 'string' ? cell(v) : v; })); }
 function mailOk(m) { return /^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]{2,}$/.test(m); }

@@ -2,7 +2,7 @@
 // It explains the agreement in our own voice. The terms here must say the same as the agreement in app.js; if one changes, change both.
 (root => {
   const C = root.Core, E = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  const SITE = 'https://yusuf-mohamed0.github.io/yusuf-soft/', ART = 'pack/', day = iso => new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z'));
+  const SITE = 'https://yusuf-soft.github.io/', ART = 'pack/', day = iso => new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z'));
   const many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, first = p => p.client.name.trim().split(/\s+/)[0] || 'there';
   const pic = (f, c = '') => `<img class="${c}" src="${ART}${f.replace('/', '-')}.jpg" alt="">`, u = s => `<span dir="auto">${E(s)}</span>`;
 
