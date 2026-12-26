@@ -74,6 +74,14 @@ Choose Shopify if selling is the whole point and you want less to look after. Ch
 
 When sales, stock, invoices and the website all describe the same products and someone copies them from one place to another. With Odoo they share one record. If only one task is painful, a small automation is cheaper, and we will say so.
 
+### Can I own a booking system instead of paying a monthly subscription?
+
+Yes. We build the system once, around the way you work, and it is yours after the final payment. A booking system starts at EGP 75,000 to 130,000, and payments in parts, customer codes or online forms are priced separately. You still pay for hosting, the domain and the card company’s fee on each payment. If renting is cheaper for you, our page shows that too.
+
+### Can my customers pay in instalments on my website?
+
+Yes. For RazWays, who sell retreats, we built payments in two to six parts. The system works out the dates, makes each payment link, reminds the guest and tells the office if a payment is late. You can use a sample of it with a pretend booking.
+
 ### Do you build full Odoo systems?
 
 Yes. We build Odoo websites and shops, and the system behind them: sales, customers, stock, purchasing, invoicing, point of sale, people and projects. We add custom modules, connect the tools you keep and move your old data in. You can start with one part and add the rest later.
@@ -316,7 +324,7 @@ Skin and body care. WordPress and WooCommerce. A skincare shelf you can almost s
 
 ### RazWays
 
-Wellness retreats. WordPress with its own theme. A retreat that starts before you pay. Our part: website. https://yusuf-soft.github.io/work/razways/
+Retreats and their booking system. WordPress and WooCommerce. A retreat that starts before you pay. Our part: website. https://yusuf-soft.github.io/work/razways/
 - Every destination is a window: Thirteen places in tall windows. An open retreat shows its dates and price, the others say what is coming.
 - Day, usual and night light: Visitors choose the light they like to read in and the whole website changes with it.
 - Throw the stone: Think of what you are carrying, hold a stone, then throw it in the water. Nobody else asks a customer that.

@@ -14,6 +14,7 @@ Prices are estimates in Egyptian pounds (EGP). The binding price is the written 
 - [Website and online store prices in Egypt](https://yusuf-soft.github.io/quote/): See what your website costs in EGP straight away, with the time it takes. Company websites from EGP 45,000, online stores from EGP 70,000.
 - [How we build a website, in five steps](https://yusuf-soft.github.io/approach/): Follow a made-up kitchen through our five stages, from first conversation to handover, and see what you receive at each.
 - [About Yusuf Soft, a software studio in Cairo](https://yusuf-soft.github.io/about/): Yusuf Soft is a founder-led software studio in Cairo, started by software engineer Yusuf Mohamed. Ask him yourself.
+- [A booking or business system you own, not rent](https://yusuf-soft.github.io/own/): Pay once for booking, instalments, customers or stock instead of every month. Compare renting with owning, and use a system we built.
 - [Website costs, timing and ownership: plain answers](https://yusuf-soft.github.io/answers/): What a website or online store costs in Egypt, how long it takes, Shopify or WordPress, who owns it, and what happens after launch.
 
 ## Prices
@@ -52,7 +53,7 @@ Prices are estimates in Egyptian pounds (EGP). The binding price is the written 
 - [Celine & Erika](https://yusuf-soft.github.io/work/celine/): Layered jewellery. Shopify. Jewellery sold the way it is worn.
 - [Maat](https://yusuf-soft.github.io/work/maat/): Sneakers chosen by chance. Shopify. A shop where you cannot choose the colour.
 - [Earthowls](https://yusuf-soft.github.io/work/earthowls/): Skin and body care. WordPress and WooCommerce. A skincare shelf you can almost smell.
-- [RazWays](https://yusuf-soft.github.io/work/razways/): Wellness retreats. WordPress with its own theme. A retreat that starts before you pay.
+- [RazWays](https://yusuf-soft.github.io/work/razways/): Retreats and their booking system. WordPress and WooCommerce. A retreat that starts before you pay.
 - [Traffic](https://yusuf-soft.github.io/work/traffic/): Marketing agency. WordPress. A marketing agency with a podcast and a shop.
 - [Two Emms](https://yusuf-soft.github.io/work/twoemms/): Architecture and interiors. WordPress. The founders are on the wall, not in the footer.
 - [Shada Homewear](https://yusuf-soft.github.io/work/shada/): Loungewear. Shopify. A soft shop for soft clothes.

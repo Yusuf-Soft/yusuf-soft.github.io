@@ -1,5 +1,5 @@
 // The street, the inside of each building, the services with working samples, the try page and the check page.
-import { myfinance } from './myfinance.mjs'; import { services, projects } from './content.mjs'; import { clients, districts } from './clients.mjs'; import { pic as art, vars, door } from './street.mjs'; import { TYPES, COLORS } from './maker.js'; import { visit, features, ideas, yours, facts, TOURS } from './tour.mjs';
+import { behind } from './own.mjs'; import { myfinance } from './myfinance.mjs'; import { services, projects } from './content.mjs'; import { clients, districts } from './clients.mjs'; import { pic as art, vars, door } from './street.mjs'; import { TYPES, COLORS } from './maker.js'; import { visit, features, ideas, yours, facts, TOURS } from './tour.mjs';
 import fs from 'node:fs'; const STEP = JSON.parse(fs.readFileSync(new URL('./cast/stride.json', import.meta.url)));
 const by = id => clients.find(c => c.id === id), pic = (c, k) => /^[123m]$/.test(k) ? `${c.id}-${k}` : k, isPhone = k => k === 'm' || /phone/.test(k);
 export const liveCount = clients.filter(c => c.url && !c.preview).reduce((n, c) => n + 1 + (c.url2 ? 1 : 0), 0);
@@ -49,6 +49,7 @@ ${phone ? `<div class="hand"><img src="${asset(`shots/${pic(c, phone[0])}.webp`)
 ${c.steps.map(s => `<div class="beat" data-p="${isPhone(s[0]) ? 'phone' : pic(c, s[0])}"><div class="say"><h2>${t(s[1])}</h2><p>${t(s[2])}</p></div></div>`).join('')}</div></section>
 ${c.id === 'myfinance' ? myfinance(h) : ''}
 ${job ? `<section class="job"><div class="wrap"><h2>${t('What it had to fix', 'المشكلة التي حلّها')}</h2><div><p class="big">${t(job.problem)}</p><ul class="ticks">${job.did.map(d => `<li>${t(d)}</li>`).join('')}</ul></div></div></section>` : ''}
+${c.id === 'razways' ? behind(h) : ''}
 ${features(h, c) || ideas(h, c)}
 ${visit(h, c)}
 ${c.id === 'myfinance' ? '' : yours(h, c)}
@@ -63,6 +64,7 @@ export const FAQ = [
   [['How do payments work?', 'كيف يتم الدفع؟'], ['40% to start, 30% when you approve the preview and 30% at handover.', '٤٠٪ للبدء و٣٠٪ عند اعتماد المعاينة و٣٠٪ عند التسليم.']],
   [['Shopify or WordPress?', 'Shopify أم WordPress؟'], ['Shopify if selling is the whole point and you want less to look after. WordPress if you publish a lot or need unusual pages. We have built with both and will tell you which one we would pick for you.', 'Shopify إذا كان البيع هو الهدف وتريد صيانة أقل. وWordPress إذا كنت تنشر كثيرًا أو تحتاج صفحات غير معتادة. بنينا بالاثنين وسنخبرك أيهما نختار لك.']],
   [['Do you work with Odoo, or another platform?', 'هل تعملون على أودو أو منصة أخرى؟'], ['Both. We build Odoo websites and full Odoo systems, and we work on any other platform too: Shopify, WordPress, WooCommerce, Webflow, Salla or code written for you.', 'نعم. نبني مواقع وأنظمة أودو كاملة، ونعمل على أي منصة أخرى.']],
+  [['Can you build a system so I stop paying every month?', 'هل تبنون نظامًا بدل الاشتراك؟'], ['Yes. Booking, payments in parts, customers, stock or something only you do: we build it once and it is yours. Hosting and card fees go on, and monthly care is up to you.', 'نعم، نبنيه مرة واحدة ويصبح ملكك.']],
   [['Who owns the website?', 'من يملك الموقع؟'], ['You do, after the final payment. The domain, hosting and store accounts are in your name from the first day.', 'أنت، بعد السداد النهائي. والنطاق والاستضافة وحسابات المتجر باسمك من أول يوم.']],
   [['Can you fix a site someone else built?', 'هل تصلحون موقعًا بناه غيركم؟'], ['Yes. We look at it first and tell you whether repair or replacement makes more sense.', 'نعم. نفحصه أولًا ثم نخبرك إن كان الأفضل إصلاحه أو استبداله.']],
   [['What if something breaks after launch?', 'ماذا لو تعطّل شيء بعد الإطلاق؟'], ['Faults in the delivered work are fixed free for 30 days. After that you can keep us on for ongoing care.', 'إصلاح أعطال العمل المُسلَّم مجاني لمدة ٣٠ يومًا. وبعدها يمكنك الاستمرار معنا في المتابعة.']],
