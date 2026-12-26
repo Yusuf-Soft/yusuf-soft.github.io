@@ -10,7 +10,7 @@ export const site = {
   email: 'yusufmoahmed42@gmail.com',
   phone: '201039191542', // digits only, with country code. Shown as a number; people write to us by email
   // The booking server in the owner's Google account (backend/booking/README.md). Empty: a call is asked for by email instead.
-  booking: '',
+  booking: 'https://script.google.com/macros/s/AKfycbyBPWtWMjDsQtaFgGcgYCjIujC-SB5mLsBUyDuaJUGXBgMQ6DOTXWaBGtZwKBtfE9z6/exec',
 };
 
 // The second music (src/music.py): recorded guitar, piano and double bass. false takes every sound off the site.
