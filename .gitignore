@@ -22,3 +22,7 @@ brand/scenery/raw/
 
 # full-size photos, the site uses the .webp copies
 src/features/*.png
+
+# the film: working files and the finished videos stay on this computer
+brand/film/work/
+brand/film/*.mp4
