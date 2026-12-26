@@ -36,6 +36,11 @@ for x0, x1 in gone + [(b0, None)]:
     y = np.concatenate([y, z]); at = x1
 y[:480] *= np.linspace(0, 1, 480); g = int(.09 * SR); y[-g:] *= np.linspace(1, 0, g)
 new = lambda t: LEAD + (t - a0) - sum(max(0, min(t, x1) - x0) + (.03 if t > x1 else 0) for x0, x1 in gone); n = len(y) / SR; length = np.ceil((LEAD + n + TAIL) / B) * B
+hold = []                                                                          # reels.json may ask for a breath after a word: [line, word number, seconds]. The silence already there is made longer; no word is touched
+for k, i, h in C.get('breathe', []):
+    j = first[k] + i; p, q = int((new(t1[j]) - LEAD - .04) * SR), int((new(t0[j + 1]) - LEAD + .04) * SR); ev = np.convolve(y ** 2, np.ones(960) / 960, 'same'); m = p + int(np.argmin(ev[p:q])); hold.append((LEAD + m / SR, h, m))
+for _, h, m in sorted(hold, reverse=True): f = int(.02 * SR); l, z = y[:m].copy(), y[m:].copy(); l[-f:] *= np.linspace(1, 0, f); z[:f] *= np.linspace(0, 1, f); y = np.concatenate([l, np.zeros(int(h * SR)), z])
+if hold: old = new; new = lambda t: old(t) + sum(h for p, h, _ in hold if old(t) > p); n = len(y) / SR; length = np.ceil((LEAD + n + TAIL) / B) * B
 L = {k: dict(a=new(t0[first[k]]), b=min(LEAD + n, new(t1[last[k]])), words=[dict(w=want[j][1], t=round(max(LEAD, new(t0[j])), 3)) for j in range(first[k], last[k] + 1)]) for k in keys}
 S = {k: dict(a=0 if not i else L[k]['a'] - .13, b=length if i == len(keys) - 1 else L[keys[i + 1]]['a'] - .13) for i, k in enumerate(keys)}
 mix = np.zeros(int((length + 1) * SR)); s = int(LEAD * SR); mix[s:s + len(y)] = chain(y)
