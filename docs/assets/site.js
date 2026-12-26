@@ -66,9 +66,12 @@
   d.addEventListener('click', e => {
     const a = e.target.closest?.('a[href^="mailto:"]'); if (!a) return; setTimeout(() => {
       if (e.defaultPrevented) return; const u = new URL(a.href), q = u.search, to = decodeURIComponent(u.pathname), P = new URLSearchParams(q.replace(/\+/g, '%2B')), g = new URLSearchParams({ view: 'cm', fs: '1', to, su: P.get('subject') || '', body: P.get('body') || '' });
-      if (!box) { box = d.createElement('div'); box.className = 'mailn'; box.setAttribute('role', 'status'); d.body.append(box); }
+      if (!box) { box = d.createElement('div'); box.className = 'mailn'; box.setAttribute('role', 'status'); } (d.querySelector('dialog[open]') || d.body).append(box);
       const el = (t, x) => { const n = d.createElement(t); n.textContent = x; return n; }, m = el('a', 'Open Gmail'), c = el('button', 'Copy the address'), x = el('button', 'Close'); m.href = 'https://mail.google.com/mail/?' + g; m.target = '_blank'; m.rel = 'noopener'; c.type = x.type = 'button';
       c.onclick = () => navigator.clipboard?.writeText(to).then(() => { c.textContent = 'Copied'; }, () => { c.textContent = to; }); x.onclick = () => { box.hidden = true; }; const p = el('p', 'Your email program should be open now. If it is not:'), r = el('div', ''); r.append(m, c, x); box.replaceChildren(p, r); box.hidden = false;
     }, 0);
   });
 })();
+
+// The line of client logos can be stopped.
+document.querySelector('[data-lgs]')?.addEventListener('click', e => { const b = e.currentTarget, off = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', off); b.textContent = off ? 'Move the line' : 'Stop the line'; b.closest('.lgs').classList.toggle('still', off); });

@@ -1,0 +1,6 @@
+// The clients' logos on one moving line, all in our ink (src/logos.py makes them). The second half of the line is a copy, so it never ends.
+import fs from 'node:fs'; import path from 'node:path'; import { clients } from './clients.mjs';
+const DIR = path.join(import.meta.dirname, 'logos'), size = f => { const b = fs.readFileSync(f); return b.toString('latin1', 12, 16) === 'VP8X' ? [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)] : (() => { throw new Error('Unexpected picture: ' + f); })(); };
+export const LOGOS = clients.filter(c => fs.existsSync(path.join(DIR, c.id + '.webp'))).map(c => ({ c, wh: size(path.join(DIR, c.id + '.webp')) }));
+export const logoLine = h => { const one = copy => LOGOS.map(({ c, wh }) => `<li${copy ? ' aria-hidden="true"' : ''}><a href="${h.to(`work/${c.id}/`)}"${copy ? ' tabindex="-1"' : ''}><img src="${h.asset(`logos/${c.id}.webp`)}" alt="${copy ? '' : h.t(c.name)}" width="${wh[0]}" height="${wh[1]}" loading="lazy" decoding="async"></a></li>`).join('');
+  return `<section class="lgs" aria-label="Clients"><div class="wrap"><h2>${LOGOS.length} clients we have worked for.</h2><button type="button" class="link" data-lgs aria-pressed="false">Stop the line</button></div><div class="lg-v"><ul>${one(0)}${one(1)}</ul></div></section>`; };

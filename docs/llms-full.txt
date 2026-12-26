@@ -1,6 +1,6 @@
 # Yusuf Soft
 
-> Yusuf Soft is a founder-led software studio in Cairo, Egypt. Founder and software engineer: Yusuf Mohamed. It builds online stores, company websites, booking and course websites, and business systems and automation, and looks after websites after launch. The work uses Shopify, WordPress, WooCommerce, Odoo and custom code.
+> Yusuf Soft is a founder-led software studio in Cairo, Egypt. Founder and software engineer: Yusuf Mohamed. It builds online stores, company websites, booking and course websites, and business systems and automation, and looks after websites after launch. It builds Odoo websites and full Odoo systems, and works on any other platform, including Shopify, WordPress, WooCommerce, Webflow, Salla and custom code.
 
 Prices are estimates in Egyptian pounds (EGP). The binding price is the written one agreed before work starts. Payment is 40% to start, 30% at preview approval and 30% at handover. Faults are fixed free for 30 days, and the client owns the result after the final payment.
 
@@ -8,7 +8,7 @@ Prices are estimates in Egyptian pounds (EGP). The binding price is the written 
 
 ### Online stores
 
-Shops people can finish buying from, on a phone, in Arabic or English. We build on Shopify or WooCommerce, whichever your team can run without calling us. Try this one: buy something and watch what happens on both sides of the counter.
+Shops people can finish buying from, on a phone, in Arabic or English. We build on Shopify, WooCommerce, Odoo or whatever your team can run without calling us. Try this one: buy something and watch what happens on both sides of the counter.
 
 ### Company websites
 
@@ -18,9 +18,9 @@ Sites that turn a visitor into a request on the right desk. A company site has o
 
 Calendars, seats and enrolment that cannot be sold twice. For clinics, schools, trips and coaches. Take a seat below, then try to take the last one twice.
 
-### Systems and automation
+### Odoo, systems and automation
 
-Odoo, reports and AI tools that take the copying out of the week. We look for the task someone repeats every week and make it run by itself, with a person still in charge of decisions. Put in your own numbers to see what that task costs today.
+Full Odoo systems, reports and AI tools that take the copying out of the week. We look for the task someone repeats every week and make it run by itself, with a person still in charge of decisions. Put in your own numbers to see what that task costs today.
 
 ### Care and search
 
@@ -29,9 +29,9 @@ Updates, backups, fixes and search work after launch. Sites break quietly: a for
 ## Prices
 
 - Company website: EGP 45,000 to 75,000, 2 to 4 weeks. Includes: design, phone and computer, contact form, basic search setup.
-- Online store: EGP 70,000 to 120,000, 3 to 5 weeks. Includes: Shopify or WooCommerce, products added, bag, checkout and delivery rules.
+- Online store: EGP 70,000 to 120,000, 3 to 5 weeks. Includes: Shopify, WooCommerce, odoo or another platform, products added, bag, checkout and delivery rules.
 - Booking or courses: EGP 75,000 to 130,000, 4 to 6 weeks. Includes: calendar, limited places, confirmations and a page to manage them.
-- System or automation: EGP 110,000 to 220,000, 4 to 8 weeks. Includes: one repeated task mapped, built, tested and handed to your team.
+- Odoo, system or automation: EGP 110,000 to 220,000, 4 to 8 weeks. Includes: one repeated task mapped, built, tested and handed to your team.
 - Monthly care: EGP 6,000 to 12,000 a month.
 - Extra, Arabic and English: EGP 15,000 to 25,000.
 - Extra, Card payments: EGP 10,000 to 18,000.
@@ -73,6 +73,14 @@ Choose Shopify if selling is the whole point and you want less to look after. Ch
 ### When does a company need Odoo?
 
 When sales, stock, invoices and the website all describe the same products and someone copies them from one place to another. With Odoo they share one record. If only one task is painful, a small automation is cheaper, and we will say so.
+
+### Do you build full Odoo systems?
+
+Yes. We build Odoo websites and shops, and the system behind them: sales, customers, stock, purchasing, invoicing, point of sale, people and projects. We add custom modules, connect the tools you keep and move your old data in. You can start with one part and add the rest later.
+
+### Which platforms do you work on?
+
+Any of them. We build on Odoo, Shopify, WordPress, WooCommerce, Webflow, Wix, Squarespace, Salla, Zid, Magento, PrestaShop, Next.js and React, Laravel, Python and Node.js, Custom code, and we take over websites on other platforms. If you have no preference, we recommend the one your team can run without us.
 
 ### Can a website work in Arabic and English?
 

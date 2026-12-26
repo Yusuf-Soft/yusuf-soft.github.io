@@ -6,7 +6,7 @@ export const NEEDS = {
   stores: { say: 'I want to sell online', name: 'Online store', show: ['flaunt', 'alamein', 'alma'], head: 'Go inside stores we built.', like: 'shop' },
   websites: { say: 'I want customers to contact us', name: 'Company website', show: ['sakkary1958', 'hoffen', 'cxperts'], head: 'Go inside company websites we built.', like: 'company' },
   booking: { say: 'I want to take bookings', name: 'Booking or courses', show: ['razways', 'skydive-pharaohs', 'flex'], head: 'Go inside trips and courses we built.', like: 'trip' },
-  systems: { say: 'I want less work by hand', name: 'System or automation', show: ['ads-reporting', 'myfinance', 'csog'], head: 'Go inside systems we built.', like: 'company' },
+  systems: { say: 'I want less work by hand', name: 'Odoo, system or automation', show: ['ads-reporting', 'myfinance', 'csog'], head: 'Go inside systems we built.', like: 'company' },
   care: { say: 'My website needs fixing', name: 'Website care', show: ['bostonpharma', 'bostongroup', 'twoemms'], head: 'Go inside websites we built.', like: 'company' },
 };
 const ANY = ['razways', 'sakkary1958', 'flaunt'];
