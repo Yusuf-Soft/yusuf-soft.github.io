@@ -1,3 +1,5 @@
+// Nobody may show this site inside their own page.
+if (top !== self) { try { if (top.location.origin !== location.origin) throw 0; } catch { document.documentElement.style.display = 'none'; } }
 (() => {
   const d = document, $ = s => d.querySelector(s), root = d.documentElement;
   root.classList.add('js');
