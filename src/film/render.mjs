@@ -1,5 +1,6 @@
 // Draws the film. node src/film/render.mjs h|v            the whole film (four parts at once), then joins it to the sound
 //                node src/film/render.mjs store|booking|system|tour   one of the four reels, from reels.js
+//                node src/film/render.mjs store cover    the picture shown before the reel plays
 //                node src/film/render.mjs h|v sheet 24   a page of 24 stills to look at      ... at 3.2 5.1   single stills
 import { chromium } from 'playwright'; import { spawn, execFileSync } from 'node:child_process'; import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { writeFileSync, existsSync } from 'node:fs'; import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '../..'), [F = 'h', MODE = 'film', ...REST] = process.argv.slice(2), REEL = F.length > 1, WORK = path.join(ROOT, 'brand/film/work', REEL ? 'reels/' + F : ''), V = F !== 'h', FPS = 60, PARTS = 4;
@@ -13,7 +14,9 @@ const server = createServer(async (q, r) => {
 const b = await chromium.launch({ channel: 'chrome', args: ['--disable-background-timer-throttling', '--disable-renderer-backgrounding'] });
 async function open() { const p = await b.newPage({ viewport: { width: 960, height: 960 } }); p.on('pageerror', e => console.log('ERROR', e.message)); await p.goto(URL0); return [p, await p.evaluate(v => start(v), REEL ? F : V)]; }
 try {
-  if (MODE !== 'film') {
+  if (MODE === 'cover') {
+    const [p] = await open(), f = path.join(ROOT, 'brand/film', `cover-${F}.jpg`); writeFileSync(f, Buffer.from((await p.evaluate(() => cover())).split(',')[1], 'base64')); console.log(f);
+  } else if (MODE !== 'film') {
     const [p, len] = await open(), ts = MODE === 'at' ? REST.map(Number) : Array.from({ length: +REST[0] || 24 }, (_, i) => +(len * (i + .5) / (+REST[0] || 24)).toFixed(2)), k = MODE === 'at' ? (V ? .5 : .6) : (V ? .22 : .25), cols = MODE === 'at' ? (V ? 4 : 2) : (V ? 8 : 4);
     const url = await p.evaluate(({ ts, k, cols }) => { const o = sheet(W * k * cols, (H * k + 4) * Math.ceil(ts.length / cols)), g = o.getContext('2d'); g.imageSmoothingQuality = 'high'; ts.forEach((t, i) => { draw(t); const x = i % cols * W * k, y = Math.floor(i / cols) * (H * k + 4); g.drawImage(c.canvas, x, y, W * k - 4, H * k); g.fillStyle = '#f0f'; g.font = '16px Arial'; g.fillText(t, x + 6, y + 18); }); return o.toDataURL('image/jpeg', .86); }, { ts, k, cols });
     const f = path.join(WORK, `${MODE}-${F}.jpg`); writeFileSync(f, Buffer.from(url.split(',')[1], 'base64')); console.log(f);

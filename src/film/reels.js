@@ -162,3 +162,28 @@ async function start(id) {
   { const k = sheet(768, 512), g = k.getContext('2d'); g.fillStyle = PAPER; g.fillRect(0, 0, 768, 512); const i = IM.understand; g.drawImage(i, 180, 20, 420, 420 * i.height / i.width); IM.coach = k; }
   GRAIN = [1, 2, 3].map(s => { const k = sheet(256, 256), g = k.getContext('2d'), d = g.createImageData(256, 256); for (let i = 0; i < 65536; i++) { const v = 255 - Math.floor(rnd(i * .37 + s * 91) * 20); d.data.set([v, v, v, 255], i * 4); } g.putImageData(d, 0, 0); return k; }); ME.setup(); return T.length;
 }
+
+// ---------- the four covers. Everything that matters sits between y 260 and 1660: the profile grid shows only the middle ----------
+const COVERS = {
+  store() {
+    fill(SUN); c.fillStyle = 'rgba(20,18,18,.16)'; c.fillRect(134, 0, 860, 1500); c.fillStyle = WHITE; c.fillRect(110, 0, 860, 1500); const R = (y, a, b) => { slim(a, 170, y, 66, { wt: 600 }); slim(b, 910, y, 66, { wt: 600, align: 'right' }); };
+    c.save(); c.imageSmoothingEnabled = false; c.drawImage(IM.tp1, 300, 275, 480, 468); c.restore(); slim('How much', 540, 960, 262, { wt: 850, align: 'center', max: 760 }); slim('is this?', 540, 1180, 262, { wt: 850, align: 'center' }); R(1290, '1 x  Price please', '0.00'); c.fillStyle = INK; c.fillRect(170, 1326, 740, 120); slim('SALES TODAY', 196, 1418, 96, { col: WHITE }); slim('0.00', 884, 1418, 96, { col: SUN, align: 'right' });
+    const g = c.createLinearGradient(0, 1430, 0, 1500); g.addColorStop(0, 'rgba(20,18,18,0)'); g.addColorStop(1, 'rgba(20,18,18,.2)'); c.fillStyle = g; c.fillRect(110, 1430, 860, 70); c.fillStyle = INK; c.beginPath(); c.roundRect(-40, 1500, 1160, 620, 60); c.fill(); c.fillStyle = '#3A3634'; c.beginPath(); c.roundRect(46, 1488, 988, 42, 20); c.fill(); mark(170, 1610, 78, { col: WHITE }); slim('Yusuf Soft', 236, 1634, 72, { col: WHITE, wt: 780 }); c.fillStyle = SUN; c.beginPath(); c.arc(950, 1610, 22, 0, 7); c.fill();
+  },
+  booking() {
+    fill(INK); const L = []; [['TWO PEOPLE', 1], ['ONE SEAT', 2]].forEach(([s, r]) => [...s].forEach((ch, x) => L.push({ ch, r: r - 1, x, t: -9 }))); const CW = 96, CH = 216, x0 = 60, y0 = 300;
+    c.fillStyle = '#0C0B0B'; c.beginPath(); c.roundRect(x0 - 26, y0 - 26, CW * 10 + 52, CH * 2 + 52, 26); c.fill(); for (let r = 0; r < 2; r++) for (let x = 0; x < 10; x++) { const l = L.find(l => l.r === r && l.x === x), hot = r === 1 && l && l.ch !== ' ', X0 = x0 + x * CW, Y0 = y0 + r * CH; c.fillStyle = hot ? SUN : '#2A2625'; c.beginPath(); c.roundRect(X0 + 3, Y0 + 3, CW - 6, CH - 6, 10); c.fill(); if (l) { thin(172, 820); c.textAlign = 'center'; c.fillStyle = hot ? INK : WHITE; c.fillText(l.ch, X0 + CW / 2, Y0 + CH / 2 + 60); c.textAlign = 'left'; } c.fillStyle = '#0C0B0B'; c.fillRect(X0 + 3, Y0 + CH / 2 - 2, CW - 6, 4); }
+    const S = n => x => { slim('SEAT 14', x, 40, 200, { max: 560 }); slim(n, x, 118, 70, { wt: 620 }); }, Q = x => bars(x - 60, -130, 260, 120); ticket(505, 1010, 900, 330, -.06, 1, 0, { f: SUN }, S('MONA, 5 PM'), Q); ticket(575, 1370, 900, 330, .06, 1, 0, { f: WHITE }, S('OMAR, 5 PM'), Q); mark(540, 1625, 78, { col: WHITE });
+  },
+  system() {
+    system.grid(0, 0); const { X0, Y0, CW, RH } = system; c.fillStyle = WHITE; c.fillRect(0, 0, W, 900); system.lines('#E4E0D9', 1); c.fillStyle = WHITE; c.fillRect(0, 0, W, 905); c.fillStyle = PAPER; c.fillRect(0, 900, W, 76); 'ABCD'.split('').forEach((s, i) => text(s, X0 + (i + .5) * CW, 954, 44, { align: 'center', col: GREY, wt: 640 })); c.fillStyle = '#D8D3CB'; c.fillRect(0, 896, W, 5);
+    c.font = 'italic 700 70px Archivo'; c.fontStretch = 'normal'; c.fillStyle = GREY; c.fillText('fx', 70, 330); ['Still', 'copying', 'numbers?'].forEach((s, i) => text(s, 70, 490 + i * 158, 164, { wt: 850, max: 900 })); face(164, 850); const e = Math.min(900, c.measureText('numbers?').width); c.fillStyle = SUN; c.fillRect(70 + e + 16, 806 - 128, 16, 160);
+    const V = ['4,200', '18,650', '900', '7,300', '3,370']; c.fillStyle = PAPER; c.fillRect(0, 976, X0, H); for (let r = 0; r < 4; r++) { text(String(r + 1), X0 / 2, 994 + r * RH + 74, 40, { align: 'center', col: GREY, wt: 640 }); for (let x = 0; x < 2; x++) text(V[r], X0 + (x + .5) * CW, 994 + r * RH + 78, 62, { align: 'center', wt: 720 }); }
+    c.strokeStyle = SUN; c.lineWidth = 14; c.strokeRect(X0 + CW, 988, CW, RH * 4); c.fillStyle = SUN; c.fillRect(X0 + CW * 2 - 18, 988 + RH * 4 - 18, 36, 36); img('lost', 800, 1920, 860, { edge: 12, res: 860 }); c.fillStyle = SUN; c.fillRect(0, 1520, 560, 104); mark(74, 1572, 60, { sun: INK }); text('Yusuf Soft', 128, 1593, 60, { wt: 820 });
+  },
+  tour() {
+    fill(SUN); const g = 1590; skyline(g + 4, 470, 300, .4); house('plain', 700, g, 800, 0, { edge: 9, name: 'Yusuf Soft', lit: 1 }); c.fillStyle = INK; c.fillRect(0, g, W, 14); c.fillStyle = '#E9A907'; c.fillRect(0, g + 14, W, 400); for (let i = 0; i < 6; i++) { c.fillStyle = INK; c.fillRect(i * 220 - 40, g + 190, 120, 16); }
+    img('stand', 235, g + 66, 800, { edge: 12, res: 800 }); pen([[60, 275], [540, 268], [1020, 275], [1026, 440], [1020, 640], [330, 640], [250, 745], [215, 640], [60, 640], [54, 440]], { f: WHITE, w: 12, close: true, seed: 4 }); text('Our website', 100, 420, 134, { wt: 850, max: 870 }); text('is a street.', 100, 575, 134, { wt: 850, max: 870 });
+  },
+};
+function cover() { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.textAlign = 'left'; c.letterSpacing = '0px'; save(() => COVERS[T.id]()); grain(0, .3); return c.canvas.toDataURL('image/jpeg', .95); }
