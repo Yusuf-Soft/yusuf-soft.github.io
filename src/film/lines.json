@@ -1,0 +1,16 @@
+[
+  {"id":"runs","say":"Every business runs on software now."},
+  {"id":"rent","say":"Most of them rent it, and bend to fit it."},
+  {"id":"fit","say":"We build it to fit you."},
+  {"id":"name","say":"Yusuf Soft. A software company from Cairo."},
+  {"id":"store","say":"We build the store that sells while you sleep."},
+  {"id":"seat","say":"The booking system that never sells one seat twice."},
+  {"id":"odoo","say":"The Odoo that runs your sales, your stock and your invoices."},
+  {"id":"robot","say":"The robot that does the boring part."},
+  {"id":"work","say":"Thirty-one projects. Shops, factories, medicine, schools."},
+  {"id":"price","say":"One price, in writing, before we start."},
+  {"id":"yours","say":"And when we finish, all of it is yours."},
+  {"id":"any","say":"If it's software, we can build it."},
+  {"id":"follow","say":"Others will follow. Let them."},
+  {"id":"tell","say":"Yusuf Soft. Tell us what you need."}
+]
