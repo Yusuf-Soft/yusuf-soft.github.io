@@ -11,6 +11,6 @@ async function ysCard(o, base) {
   y += 20; x.fillStyle = INK; x.fillRect(0, y, W, 130); x.fillStyle = '#fff'; f(400, 38); x.fillText('Total', P, y + 79); x.fillStyle = SUN; f(800, 52); x.textAlign = 'right'; x.fillText(o.total, W - P, y + 84, 780); y += 130;
   x.fillStyle = INK; f(400, 34); x.textAlign = 'left'; x.fillText('Time to build', P, y + 78); f(800, 36); x.textAlign = 'right'; x.fillText(o.time, W - P, y + 78); x.textAlign = 'left'; y += 130;
   const bw = (W - 2 * P) / 3; o.pays.forEach(([p, l, v], i) => { const bx = P + i * bw; if (!i) { x.fillStyle = SUN; x.fillRect(bx, y, bw, 170); } x.strokeStyle = INK; x.lineWidth = 4; x.strokeRect(bx, y, bw, 170); x.fillStyle = INK; f(800, 46); x.fillText(p, bx + 22, y + 60); f(400, 26); x.fillText(l, bx + 22, y + 100, bw - 40); f(600, 28); x.fillText(v, bx + 22, y + 140, bw - 40); }); y += 190;
-  f(400, 26); x.fillStyle = '#5C5750'; lines(o.note, W - 2 * P).forEach((l, i) => x.fillText(l, P, y + 44 + i * 36)); x.fillStyle = INK; f(600, 28); x.fillText('+20 10 39191542', P, y + 160); x.textAlign = 'right'; x.fillText('yusufmoahmed42@gmail.com', W - P, y + 160);
+  f(400, 26); x.fillStyle = '#5C5750'; lines(o.note, W - 2 * P).forEach((l, i) => x.fillText(l, P, y + 44 + i * 36)); x.fillStyle = INK; f(600, 28); x.fillText('+20 12 82186183', P, y + 160); x.textAlign = 'right'; x.fillText('yusufmoahmed42@gmail.com', W - P, y + 160);
   return new Promise(r => c.toBlob(r, 'image/png'));
 }

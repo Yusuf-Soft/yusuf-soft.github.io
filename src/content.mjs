@@ -8,7 +8,7 @@ export const site = {
   founder: 'https://github.com/yusuf-mohamed0',   // Yusuf's own account
   // Shown in the footer and the closing section, and the one way to write to us.
   email: 'yusufmoahmed42@gmail.com',
-  phone: '201039191542', // digits only, with country code. Shown as a number; people write to us by email
+  phone: '201282186183', // digits only, with country code. Shown as a number; people write to us by email
   // The booking server in the owner's Google account (backend/booking/README.md). Empty: a call is asked for by email instead.
   booking: 'https://script.google.com/macros/s/AKfycbyBPWtWMjDsQtaFgGcgYCjIujC-SB5mLsBUyDuaJUGXBgMQ6DOTXWaBGtZwKBtfE9z6/exec',
 };
