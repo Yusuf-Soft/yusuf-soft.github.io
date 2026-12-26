@@ -153,7 +153,7 @@ def verb(x, ir): return np.stack([fftconvolve(x[:, c], ir[:, c])[:N] for c in (0
 hall = room(1.5, 5200, .016); band = DRY + verb(WET, hall); fxs = FX + verb(FXW, hall); band /= np.percentile(np.abs(band), 99.5) / .5; fxs /= np.percentile(np.abs(fxs[np.abs(fxs) > 1e-4]), 99.5) / .5
 real = not T['stand_in']; voice = np.zeros((N, 2)); duck = np.ones(N)
 if real:
-    v, _ = sf.read(os.path.join(WORK, 'voice.wav')); v = v[:N]; voice[:len(v)] = v[:, None]; e = np.convolve((np.abs(voice[:, 0]) > .02).astype(float), np.ones(int(.22 * SR)) / int(.22 * SR), 'same'); duck = 1 - .70 * np.clip(e * 2.2, 0, 1)
+    v, _ = sf.read(os.path.join(WORK, 'voice.wav')); v = v[:N]; voice[:len(v)] = v[:, None]; e = fftconvolve((np.abs(voice[:, 0]) > .02).astype(float), np.ones(int(.22 * SR)) / int(.22 * SR), 'same'); duck = 1 - .70 * np.clip(e * 2.2, 0, 1)
 mix = band * duck[:, None] * (.50 if real else .8) + fxs * (.36 if real else .5) * (.5 + .5 * duck)[:, None] + voice * 2.1 + .1 * verb(voice, room(.35, 5000, .01)); mix = filt(mix, 'highpass', 38); mix = mix - .28 * filt(mix, 'lowpass', 130, 1) + .55 * filt(mix, 'bandpass', [900, 5200], 1) + .5 * filt(mix, 'highpass', 6500, 1); k = np.abs(mix).max(); mix = np.tanh(mix / k * 2.1) / np.tanh(2.1)
 n = int(T['length'] * SR); mix = mix[:n]; f = int(.4 * SR); mix[-f:] *= np.linspace(1, 0, f)[:, None]; raw = os.path.join(WORK, 'raw.wav'); sf.write(raw, mix * .8, SR)
 r = subprocess.run(['ffmpeg', '-nostdin', '-hide_banner', '-i', raw, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; m = json.loads(r[r.rindex('{'):r.rindex('}') + 1])
