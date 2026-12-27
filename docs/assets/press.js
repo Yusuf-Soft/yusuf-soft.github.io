@@ -1,7 +1,7 @@
 // Press a drawing and it answers, each in its own way (the owner asked for this on 2026-12-27). A drawing is one flat picture, so for a second
 // it is swapped for a small stage where its parts are cut out and move on their own: palm leaves, wheels, eyelids, bricks. Numbers are percent of the picture.
 (() => {
-  const d = document, calm = matchMedia('(prefers-reduced-motion:reduce)').matches, INK = '#141212', SUN = '#FDBE14', busy = new WeakSet(), turn = {}, SPRING = 'cubic-bezier(.2,1.7,.4,1)';
+  const d = document, calm = matchMedia('(prefers-reduced-motion:reduce)').matches, INK = '#141212', SUN = '#FDBE14', busy = new WeakSet(), SPRING = 'cubic-bezier(.2,1.7,.4,1)';
   const poly = P => P.map(([x, y]) => `${x}% ${y}%`).join(','), ring = (x, y, rx, ry, n = 28) => Array.from({ length: n }, (_, i) => [x + rx * Math.cos(i / n * 6.2832), y + ry * Math.sin(i / n * 6.2832)]);
   async function stage(img) {
     const src = img.currentSrc || img.src, pre = new Image(); pre.src = src; try { await pre.decode(); } catch { return null; } const at = img.offsetParent || img.parentElement;
@@ -34,13 +34,8 @@
       S.el.style.transformOrigin = '50% 100%'; S.go(S.el, rot(0, 1.6, -1.4, 1, -.6, .3, 0), { duration: 620 });
       const m = S.add({ left: '50%', top: '17%', width: S.w * .09 + 'px', height: S.w * .07 + 'px' }, 'moth'); S.go(m, Array.from({ length: 25 }, (_, i) => { const a = i / 24 * 12.57 - 1.5, r = .34 + i * .012; return { transform: `translate(${Math.cos(a) * S.w * r}px,${Math.sin(a) * S.w * r * .72}px)`, opacity: i > 22 || !i ? 0 : 1 }; }), { duration: 2300, easing: 'linear' }); S.go(m, [{ scale: '1 1' }, { scale: '.25 1' }], { duration: 90, iterations: 26, direction: 'alternate' });
     },
-    // one press she looks and blinks, the next she flicks her tail, the third she jumps
-    cat(S) {
-      const n = turn.cat = ((turn.cat ?? -1) + 1) % 3;
-      if (n === 1) { const e = S.cut([[37, 101], [37, 82], [44, 80], [78, 90], [86, 78], [101, 74], [101, 101]], [86, 90], [[37, 101], [37, 84], [44, 82], [62, 88], [62, 101]]); S.go(e, rot(0, 7, -3, 8, -2, 4, 0), { duration: 1100 }); S.lid(4, 19.6, 3.4, 3.2, 1, 300); S.lid(17.6, 19.6, 5, 3.4, 1, 300); return; }
-      if (n === 2) { hop(S, 42, { duration: 820 }); S.puff(20, 98, -16, -4, 4, 610); S.puff(82, 98, 14, -4, 4, 610); return; }
-      const H = S.cut([[-2, -2], [46, -2], [46, 26], [42, 35], [8, 35], [-2, 30]], [30, 33], [[0, 0], [46, 0], [44, 24], [8, 24], [0, 24]]); [[4, 19.6, 3.4, 3.2], [17.6, 19.6, 5, 3.4]].forEach(a => { S.lid(...a, 2, 380); H.append(S.el.lastChild); }); H.style.clipPath = 'polygon(-2% -2%,46% -2%,46% 26%,42% 35%,8% 35%,-2% 30%)'; S.go(H, rot(0, -9, -9, -9, 5, 0), { duration: 1300 });
-    },
+    // the cat is a character of her own (cat.js); where the browser cannot draw her she jumps
+    cat(S) { hop(S, 42, { duration: 820 }); S.puff(20, 98, -16, -4, 4, 610); S.puff(82, 98, 14, -4, 4, 610); },
     // the engine starts: lights, smoke, wheels that really turn
     tuk(S) {
       const T = S.img.closest('.f-tuk') ? 3600 : 2600; [[11.6, 86.4, 8.7], [84.4, 84.6, 8.1]].forEach(([x, y, r]) => { const e = S.cut(ring(x, y, r, r * S.w / S.h), [x, y]); S.go(e, [{ transform: 'rotate(0)' }, { transform: 'rotate(-2520deg)' }], { duration: T, easing: 'cubic-bezier(.45,0,.4,1)' }); });
@@ -78,9 +73,11 @@
     moon(S) { S.go(S.el, rot(0, -28, 20, -10, 5, 0), { duration: 1500 }); S.lid(29, 28, 10, 8, 2, 400); S.lid(73, 30, 9, 9, 2, 400); },
   };
   const NAMES = new RegExp(`/scene/(${Object.keys(ACT).join('|')})\\b(?!-)`), who = i => i && (NAMES.exec(i.currentSrc || i.src)?.[1] || (/\/cast\//.test(i.src) && !i.closest('a,button,.ys,dialog') && 'cast'));
-  async function answer(img) { const k = who(img); if (!k || calm || busy.has(img)) return; busy.add(img); try { const S = await stage(img); if (S) { try { k === 'cast' ? hop(S, 3) : ACT[k](S); await S.done(); } finally { S.off(); } } } finally { busy.delete(img); } }
+  async function answer(img) { const k = who(img); if (!k || calm || busy.has(img)) return; busy.add(img); try { if (k === 'cat' && window.ysCat && await window.ysCat(img) !== false) return; const S = await stage(img); if (S) { try { k === 'cast' ? hop(S, 3) : ACT[k](S); await S.done(); } finally { S.off(); } } } finally { busy.delete(img); } }
   // wood on nails: the plank you press swings, its neighbours feel it
   const swing = a => a.closest('ul').querySelectorAll('a').forEach(x => { const me = x === a, m = me ? 1 : .22; if (me) x.style.zIndex = 2; x.animate([0, -6, 4.5, -3, 1.5, 0].map((v, i) => ({ transform: `translateX(${me && i === 1 ? 14 : 0}px) rotate(${v * m}deg)`, transformOrigin: '50% 50%' })), { duration: me ? 760 : 520, delay: me ? 0 : 70, easing: 'ease-out' }); });
+  // under the mouse a sign gives on its nail and settles; the one above and the one below feel it
+  if (!calm && matchMedia('(hover:hover)').matches) d.querySelectorAll('.post li').forEach(li => li.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; const give = (x, m, wait) => x?.querySelector('a')?.animate([0, 3.2, -2.2, 1.2, -.5, 0].map(v => ({ transform: `rotate(${v * m}deg)`, transformOrigin: '50% 50%' })), { duration: 720, delay: wait, easing: 'ease-out' }); give(li, 1, 0); give(li.previousElementSibling, -.28, 60); give(li.nextElementSibling, -.28, 60); }));
   // a client's card is stamped down and its logo jumps
   const stamp = a => { const i = a.querySelector('img'); a.animate([{ transform: 'none' }, { transform: 'scale(.9)', background: SUN, offset: .3 }, { transform: 'scale(1.05) rotate(-1.5deg)', background: SUN, offset: .65 }, { transform: 'none' }], { duration: 520, easing: 'ease-out' }); i?.animate([{ transform: 'none' }, { transform: 'scale(.82)', offset: .3 }, { transform: 'translateY(-12%) scale(1.12) rotate(3deg)', offset: .62 }, { transform: 'none' }], { duration: 520, easing: 'ease-out' }); };
   const plainClick = e => !(e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey), HOLD = [['.lg-v a', 300, stamp], ['.mad-l a', 620, a => answer(a.querySelector('img'))], ['.dk-q', 420, a => answer(a.querySelector('img'))]];

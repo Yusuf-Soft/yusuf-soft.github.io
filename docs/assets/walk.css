@@ -34,3 +34,6 @@ html:has(.walk.on){scroll-behavior:auto}
 @media (min-width:901px) and (max-height:720px){.on .say :is(h1,h2){font-size:clamp(20px,3.6svh,26px)!important}.on .say{padding:14px 18px}.on .say .big{font-size:15.5px;line-height:1.35;margin-top:6px}}
 @media (max-width:350px){.walk:not(.on) .post b{font-size:12.8px}.walk:not(.on) .post span{font-size:12px}}
 @media (min-width:2200px) and (min-height:1100px){.on .say .big{font-size:23px}.on .post b{font-size:29px}.on .post span{font-size:20px}.on .plan{zoom:1.2}}
+
+/* the signs answer the mouse: the one under it slides out the way it points and lights up a little (the owner asked for this on 2026-12-27; the swing is in press.js) */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.post li:hover a{translate:22px 0;rotate:0deg}}@media (hover:hover){.post li:hover a:not([aria-current]){background-image:linear-gradient(#FFE9AE,#FFE9AE),url(scene/plank.webp);background-blend-mode:multiply;-webkit-mask:url(scene/plank.webp) 0 0/100% 100% no-repeat;mask:url(scene/plank.webp) 0 0/100% 100% no-repeat;background-size:100% 100%}}
