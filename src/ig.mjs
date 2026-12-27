@@ -2,6 +2,7 @@
 //   node src/ig.mjs me                       followers and posts
 //   node src/ig.mjs posts [n]                the last posts with their numbers
 //   node src/ig.mjs comments                 comments on the last posts (it reads, it never answers)
+//   node src/ig.mjs look NAME [NAME ...]     another business account: who they are and their last posts (reads only)
 //   node src/ig.mjs reel FILE CAPTION.txt [cover https address]     checks the file; add --publish to really post it
 // The key lives in company/private/instagram-key.txt, which git ignores. It is never printed.
 import fs from 'node:fs'; import path from 'node:path';
@@ -16,6 +17,13 @@ const run = {
   async me() { console.log(await call(`${V}/${await id()}`, { fields: 'username,followers_count,follows_count,media_count' })); },
   async posts() { for (const p of await posts(args[0] || 10)) { const r = await call(`${V}/${p.id}/insights`, { metric: 'views,reach,shares,saved' }), m = Object.fromEntries(r.data.map(x => [x.name, x.values?.[0]?.value ?? x.total_value?.value])); console.log(`${p.timestamp.slice(0, 10)}  ${first(p)}\n  views ${m.views}, reach ${m.reach}, likes ${p.like_count}, comments ${p.comments_count}, shares ${m.shares}, saves ${m.saved}  ${p.permalink}`); } },
   async comments() { for (const p of await posts(10)) if (p.comments_count) { console.log(first(p)); for (const c of (await call(`${V}/${p.id}/comments`, { fields: 'username,text,timestamp' })).data) console.log(`  ${c.timestamp.slice(0, 10)} ${c.username}: ${c.text}`); } },
+  async look() {
+    if (!args.length) stop('Give one account name or more.'); const me = await id();
+    for (const n of args.map(a => a.replace(/^@/, ''))) { if (!/^[\w.]{1,30}$/.test(n)) { console.log(`${n}: not an account name`); continue; }
+      const r = await fetch(`${API}/${V}/${me}?` + new URLSearchParams({ fields: `business_discovery.username(${n}){name,biography,website,followers_count,media_count,media.limit(3){caption,timestamp,permalink,like_count,comments_count}}`, access_token: key })), j = await r.json().catch(() => ({})), b = j.business_discovery;
+      if (!b) { console.log(`${n}: ${hide(j.error?.error_user_msg || j.error?.message || 'no answer')}`); continue; }
+      console.log(`${n}  ${b.name || ''}\n  ${b.followers_count} followers, ${b.media_count} posts  ${b.website || 'no website'}\n  ${(b.biography || '').replace(/\s+/g, ' ')}`); for (const p of b.media?.data || []) console.log(`  ${p.timestamp.slice(0, 10)}  ${first(p)}  (${p.like_count ?? '?'} likes, ${p.comments_count ?? '?'} comments)  ${p.permalink}`); }
+  },
   async reel() {
     const [file, words, cover] = args; if (!file || !words) stop('Give a video and a text file with the caption.'); const video = fs.readFileSync(file), caption = fs.readFileSync(words, 'utf8').replace(/\r\n/g, '\n').trim(); if (caption.length > 2200) stop('The caption is longer than 2,200 letters.'); if (cover && !cover.startsWith('https://')) stop('The cover must be a public https address.');
     console.log(`${path.basename(file)}, ${(video.length / 1e6).toFixed(1)} MB\n\n${caption}\n`); if (!rest.includes('--publish')) return console.log('Nothing was posted. Add --publish to post it.');
