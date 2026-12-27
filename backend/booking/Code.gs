@@ -19,7 +19,7 @@ function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).se
 function book_() { return SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET')); }
 function owner_() { return Session.getEffectiveUser().getEmail(); }
 var INBOX = 'yusuf.software.co@gmail.com';                                         // the company's own address: clients reply here
-function inbox_() { var o = owner_(); return o === INBOX ? o : INBOX + ',' + o; }     // every notice goes there, with a copy to the account that runs this
+function inbox_() { return INBOX; }                                              // every notice goes there and nowhere else
 function when_(ms, f) { return Utilities.formatDate(new Date(ms), ZONE, f || "EEEE d MMMM, HH:mm"); }
 
 /** Every hour that is inside working time, and still far enough away. Walking real hours keeps summer time right. */
@@ -84,7 +84,7 @@ function saveRequest_(d) {
   try {
     var day = today_(book_().getSheetByName('Requests').getDataRange().getValues().slice(1), now), seen = day.filter(function (r) { return c.email && r[4] === c.email; }); if (seen.length >= 5 || day.length >= 150) return { ok: false, error: 'many' };   // nobody can use this to fill someone's inbox
  add_('Requests', [new Date(now), id, c.from, c.name, c.email, c.phone, c.text]); } finally { lock.releaseLock(); }
-  var mailed = day.length < 30; if (mailed) try { var m = { to: inbox_(), name: 'Yusuf Soft website', subject: 'New request: ' + (c.name || c.email || c.phone).replace(/\s+/g, ' '), body: c.text, htmlBody: letter_('New request', [['Name', c.name], ['Email', c.email], ['Phone', c.phone], ['From page', c.from], ['They wrote', c.text]], 'Saved in the sheet as ' + id + '.') }; if (mailOk_(c.email)) m.replyTo = c.email; MailApp.sendEmail(m); if (mailOk_(c.email)) MailApp.sendEmail({ to: c.email, replyTo: owner_(), name: 'Yusuf Mohamed, Yusuf Soft', subject: est ? 'Your estimate from Yusuf Soft' : 'We have your request', body: 'We have your request and saved it. This is what you wrote:\n\n' + plain_(c.text), htmlBody: est || letter_('We have your request', [['You wrote', plain_(c.text)]], 'Yusuf reads it himself and answers this email.') }); } catch (x) { console.error(x); mailed = false; }
+  var mailed = day.length < 30; if (mailed) try { var m = { to: inbox_(), name: 'Yusuf Soft website', subject: 'New request: ' + (c.name || c.email || c.phone).replace(/\s+/g, ' '), body: c.text, htmlBody: letter_('New request', [['Name', c.name], ['Email', c.email], ['Phone', c.phone], ['From page', c.from], ['They wrote', c.text]], 'Saved in the sheet as ' + id + '.') }; if (mailOk_(c.email)) m.replyTo = c.email; MailApp.sendEmail(m); if (mailOk_(c.email)) MailApp.sendEmail({ to: c.email, replyTo: INBOX, name: 'Yusuf Mohamed, Yusuf Soft', subject: est ? 'Your estimate from Yusuf Soft' : 'We have your request', body: 'We have your request and saved it. This is what you wrote:\n\n' + plain_(c.text), htmlBody: est || letter_('We have your request', [['You wrote', plain_(c.text)]], 'Yusuf reads it himself and answers this email.') }); } catch (x) { console.error(x); mailed = false; }
   if (day.length === 30) try { MailApp.sendEmail({ to: inbox_(), name: 'Yusuf Soft website', subject: 'Many requests today', body: 'More than 30 requests came in one day. New ones are still saved in the sheet, but no more emails go out until tomorrow. Please look at the sheet.' }); } catch (x) { console.error(x); }
   return { ok: true, id: id, mailed: mailed };
 }
