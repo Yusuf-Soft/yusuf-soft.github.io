@@ -27,5 +27,5 @@ Come in and look around. Link in bio.
 ## 5. Why my email is a Gmail (reel-email)
 Yes, my email is a Gmail. On purpose.
 Write to an info@ address and you never know who reads it. Write to me and it lands in my own inbox. I read it, I answer it, and I'm the one who builds it. So you explain your idea once, to one person.
-Don't make it formal. Just tell me what's not working: yusufmoahmed42@gmail.com
+Don't make it formal. Just tell me what's not working: yusuf.software.co@gmail.com
 #smallbusiness #founder #softwarecompany #webdesign #yusufsoft
