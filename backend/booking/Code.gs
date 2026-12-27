@@ -41,7 +41,7 @@ function doGet(e) {
 function doPost(e) {
   try {
     if (e.postData.contents.length > 60000) return json_({ ok: false, error: 'fields' }); var d = JSON.parse(e.postData.contents); if (d.trap) return json_({ ok: true });   // a hidden field only robots fill in
-    return json_(d.kind === 'request' ? saveRequest_(d) : bookCall_(d));
+    return json_(d.kind === 'request' ? saveRequest_(d) : d.kind === 'cancel' ? { ok: true, say: cancelCall(text_(d.id, 40), text_(d.key, 60)) } : bookCall_(d));
   } catch (x) { console.error(x); return json_({ ok: false, error: 'broken' }); }
 }
 function text_(v, max) { return String(v == null ? '' : v).replace(/[\u0000-\u0008\u000b-\u001f]/g, '').trim().slice(0, max); }
@@ -67,7 +67,7 @@ function bookCall_(d) {
     ev = Calendar.Events.insert({ summary: 'Call with ' + c.name, description: about_({ why: plain_(c.why), goal: plain_(c.goal), phone: c.phone, email: c.email, site: plain_(c.site), plan: plain_(c.plan) }), start: { dateTime: new Date(at).toISOString(), timeZone: ZONE }, end: { dateTime: new Date(at + HOUR).toISOString(), timeZone: ZONE }, attendees: [{ email: c.email, displayName: c.name }], guestsCanModify: false, reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 15 }, { method: 'email', minutes: 60 }] }, conferenceData: { createRequest: { requestId: key, conferenceSolutionKey: { type: 'hangoutsMeet' } } } }, 'primary', { conferenceDataVersion: 1, sendUpdates: 'all' });
     meet = ev.hangoutLink || ''; add_('Calls', [new Date(now), id, 'Booked', when_(at, 'yyyy-MM-dd HH:mm'), c.name, c.email, c.phone, c.why, c.goal, c.site, c.plan, c.zone, meet, ev.id, key]);
   } finally { lock.releaseLock(); }
-  var mailed = true; try { tell_(c, at, meet, ScriptApp.getService().getUrl() + '?do=cancel&id=' + id + '&key=' + key); } catch (x) { console.error(x); mailed = false; }   // the call stands even if a mail fails
+  var mailed = true; try { tell_(c, at, meet, BASE + 'call/#cancel=' + id + '.' + key); } catch (x) { console.error(x); mailed = false; }   // the call stands even if a mail fails
   return { ok: true, id: id, at: at, meet: meet, mailed: mailed };
 }
 function about_(c) { return ['Why they want the call:', c.why, '', 'What they want from it:', c.goal, '', c.phone && 'Phone: ' + c.phone, 'Email: ' + c.email, c.site && 'Website: ' + c.site, c.plan && '\nTheir plan on the website:\n' + c.plan].filter(function (x, i) { return x || i === 2 || i === 5; }).join('\n'); }
@@ -89,7 +89,8 @@ function saveRequest_(d) {
   return { ok: true, id: id, mailed: mailed };
 }
 
-/** Cancelling: the link opens a page with one button, so a mail scanner that opens links cancels nothing. */
+/** Cancelling happens on our own page (call/#cancel=...), because Google shows an error to people signed in to two accounts. page_ stays for emails already sent.
+ * The link opens a page with one button, so a mail scanner that opens links cancels nothing. */
 function find_(id, key) { var s = book_().getSheetByName('Calls'), v = s.getDataRange().getValues(); for (var i = 1; i < v.length; i++) if (key && v[i][1] === id && v[i][14] === key) return { sheet: s, row: i + 1, status: v[i][2], when: v[i][3], event: v[i][13] }; return null; }
 function page_(id, key) {
   var r = find_(id, key), say = !r ? 'This link is not valid.' : r.status !== 'Booked' ? 'This call is already cancelled.' : '';

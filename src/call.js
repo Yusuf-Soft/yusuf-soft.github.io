@@ -17,6 +17,13 @@
   };
   const start = list => { free = list; if (at && !free.includes(at)) { at = 0; form.hidden = true; } const k = [...by().keys()][0]; if (!month && k) month = [+k.slice(0, 4), +k.slice(5, 7) - 1]; if (month) draw(); if (day) hours(); };
   const note = () => { go.textContent = live ? 'Book this call' : 'Ask for this hour by email'; $('#c-note').textContent = live ? 'You both get an email with the link to the call.' : 'Your words open in an email, ready to send. Yusuf confirms the hour in his reply.'; };
+  // The link in the booking email opens this page with the call in it. One press cancels; opening it does nothing.
+  const gone = location.hash.match(/^#cancel=(C[A-Z0-9]{4,20})\.([0-9a-f-]{36})$/);
+  if (gone && API) {
+    const box = $('#c-ok'), put = (t, s) => { const e = d.createElement(t); e.textContent = s; box.append(e); return e; }; history.replaceState(null, '', location.pathname); $('#cal').hidden = true; box.hidden = false; bub.textContent = 'Plans change. It is fine.';
+    put('h2', 'Cancel your call'); const p = put('p', 'The hour goes back to the calendar and you can pick another one.'), b = put('button', 'Cancel the call'); p.setAttribute('role', 'status'); b.type = 'button'; b.className = 'btn';
+    b.onclick = async () => { b.disabled = true; p.textContent = 'Cancelling.'; try { const r = await (await fetch(API, { method: 'POST', body: JSON.stringify({ kind: 'cancel', id: gone[1], key: gone[2] }) })).json(); if (!r.say) throw 0; p.textContent = r.say.replace(' You can close this page.', ''); b.remove(); const a = put('a', 'Pick another time'); a.className = 'btn'; a.href = location.pathname; } catch { p.textContent = 'That did not work. Please try again.'; b.disabled = false; } };
+  }
   start(plain(Date.now())); note();
   if (API) { root.classList.add('wait'); const c = new AbortController(), x = setTimeout(() => c.abort(), 12000); fetch(API, { signal: c.signal }).then(r => r.json()).then(r => { if (!r.ok) throw 0; live = true; start(r.free); }).catch(() => { live = false; }).finally(() => { clearTimeout(x); root.classList.remove('wait'); note(); }); }
   root.addEventListener('click', e => {

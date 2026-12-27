@@ -4,6 +4,7 @@ export const site = {
   // The one place that holds our address. After changing it run npm run build; it reaches the emails, the studio and the search files too (src/move.mjs moves the old address).
   url: 'https://yusuf-soft.github.io/',
   linkedin: 'https://www.linkedin.com/in/yusuf-mohamed0',
+  instagram: 'https://www.instagram.com/yusufsoft.co/',
   github: 'https://github.com/Yusuf-Soft',        // the company
   founder: 'https://github.com/yusuf-mohamed0',   // Yusuf's own account
   // Shown in the footer and the closing section, and the one way to write to us.
