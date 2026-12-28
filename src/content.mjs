@@ -14,7 +14,7 @@ export const site = {
   booking: 'https://script.google.com/macros/s/AKfycbyobEy08TV_d04or25DS5STvhLDhznkkw4mEVS1Dr8NXkska_FEfLKNcenCJ7c0fGjg/exec',
 };
 
-// The second music (src/music.py): recorded guitar, piano and double bass. false takes every sound off the site.
+// The second music (src/music.py): oud, darbuka, double bass, accordion and clarinet. false takes every sound off the site.
 export const MUSIC = true;
 export const nav = [
   ['services/', ['Services', 'خدماتنا']],
