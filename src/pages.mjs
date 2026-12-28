@@ -20,11 +20,9 @@ export function street(h) {
 <div class="view" tabindex="-1"><ul class="track">
 <li class="gate" data-say="Scroll to walk. Press a building to go inside."><h1>Walk through our work.</h1><p>Every building here is a real project. We start with ten, and all ${clients.length} are below the street.</p></li>
 ${list.map((c, i) => `<li class="bld" data-d="${c.d}" data-id="${c.id}" data-say="${t(c.name)}: ${t(c.what).toLowerCase().replace("cnc", "CNC")}" style="${vars(h, c.id)}"><a href="${to('work/' + c.id + '/')}">${art(h, c.id, 'art', i > 1)}${sign(t(c.name))}${glass(h, c)}${door}<span class="sr">${t(',', '،')} ${t(c.what)}</span></a>${i % 2 ? toy(h, (i >> 1) % 3) : ''}</li>`).join('')}
-<li class="plot" data-d="plot" data-base="${asset('sample/')}" data-say="${'This one is yours. Type your name.'}"><div class="lot"><div class="ground">${art(h, 'plot')}</div><div class="up" style="${vars(h, 'plain')}">${art(h, 'plain', 'art')}<span class="sign"></span><div class="glass"></div>${door}</div></div>
-<form><h3>${'Your building'}</h3><label>${t('Name on the sign', 'الاسم على اليافطة')}<input name="n" type="text" maxlength="40" autocomplete="organization"></label><label>${t('What do you do?', 'ما نشاطك؟')}<select name="t">${Object.entries(TYPES).map(([k, v]) => `<option value="${k}">${t(v.n)}</option>`).join('')}</select></label><label>${t('Paint', 'اللون')}<input name="c" type="color" value="#17594A"></label><a class="btn" href="${to('try/')}">${t('Open my website', 'افتح موقعي')}</a></form></li>
 </ul></div>
 <div class="road"><div class="me" aria-hidden="true" style="--sheet:url(cast/stride.webp)" data-n="${STEP.n}" data-cols="${STEP.cols}" data-stride="${STEP.stride}"></div><div class="talk"><p class="line"></p><p class="been" data-of="${clients.length}" hidden></p><a class="btn golink" href="${to('work/')}" hidden>${'Go inside'}</a></div>
-<div class="hood" role="group" aria-label="${t('Jump along the street', 'انتقل في الشارع')}">${used.map(d => `<button type="button" data-go="${d.id}">${t(d.name)}</button>`).join('')}<button type="button" data-go="plot">${'Yours'}</button></div></div></div></section>`;
+<div class="hood" role="group" aria-label="${t('Jump along the street', 'انتقل في الشارع')}">${used.map(d => `<button type="button" data-go="${d.id}">${t(d.name)}</button>`).join('')}</div></div></div></section>`;
 }
 // ---------- bring us the hard one ----------
 const HARD = [
