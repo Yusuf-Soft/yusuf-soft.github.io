@@ -4,7 +4,7 @@ export function callPage(h) {
   const f = (id, label, input, hint = '') => `<div class="field"><label for="c-${id}">${label}</label>${hint ? `<p class="hint" id="c-${id}-h">${hint}</p>` : ''}${input}<p class="err" id="c-${id}-e" hidden></p></div>`;
   return `<section class="callp" id="book" data-api="${site.booking}" data-email="${site.email}"><div class="wrap">
 <div class="cl-w"><p class="bub" id="c-bub" aria-live="polite">Pick an hour. I’ll be there.</p>${h.cast('coffee', '', '', true)}</div>
-<div class="cl-m"><h1>Book a call with Yusuf</h1><p class="big">One hour, free, Sunday to Thursday between 9 am and 6 pm in Cairo.</p>
+<div class="cl-m"><h1>Book a call with Yusuf</h1><p class="big">One hour, free, Sunday to Thursday, by video from anywhere. The hours below are in your own time.</p>
 <div class="cal" id="cal"><div class="cal-r" aria-hidden="true">${'<i></i>'.repeat(9)}</div><div class="cal-h"><button type="button" data-mv="-1" aria-label="Earlier month">${arrow}</button><h2 id="cal-t" aria-live="polite"></h2><button type="button" data-mv="1" aria-label="Later month">${arrow}</button></div><table aria-labelledby="cal-t"><thead><tr>${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].map(d => `<th scope="col"><abbr title="${d}">${d.slice(0, 3)}</abbr></th>`).join('')}</tr></thead><tbody></tbody></table></div>
 <div class="hrs" id="hrs" hidden><h2 id="hrs-t"></h2><div role="group" aria-labelledby="hrs-t"></div><p class="hint" id="hrs-z"></p></div>
 <form id="callf" novalidate hidden><h2 id="c-when" tabindex="-1"></h2>

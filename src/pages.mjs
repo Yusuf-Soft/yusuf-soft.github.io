@@ -28,7 +28,7 @@ ${list.map((c, i) => `<li class="bld" data-d="${c.d}" data-id="${c.id}" data-say
 }
 // ---------- bring us the hard one ----------
 const HARD = [
-  [['An AI that answers our customers', 'ذكاء اصطناعي يرد على عملائنا'], ['It reads your own files and answers in your voice, in Arabic and English. When it is not sure, it hands over to a person.', 'يقرأ ملفاتكم ويرد بأسلوبكم بالعربية والإنجليزية. وإن لم يكن متأكدًا يحوّل السؤال إلى إنسان.']],
+  [['An AI that answers our customers', 'ذكاء اصطناعي يرد على عملائنا'], ['It reads your own files and answers in your voice, in the language the customer wrote in. When it is not sure, it hands over to a person.', 'يقرأ ملفاتكم ويرد بأسلوبكم بالعربية والإنجليزية. وإن لم يكن متأكدًا يحوّل السؤال إلى إنسان.']],
   [['Ten spreadsheets into one system', 'عشرة ملفات إكسل في نظام واحد'], ['We map who types what and where it goes, then build one place where each number is entered once.', 'نرسم من يكتب ماذا وأين يذهب، ثم نبني مكانًا واحدًا يُدخل فيه كل رقم مرة واحدة.']],
   [['Software that talks to our machines', 'برنامج يكلّم ماكيناتنا'], ['If the machine gives out a signal, we can read it, store it and show it on a screen you understand.', 'إن كانت الماكينة تُخرج إشارة فيمكننا قراءتها وحفظها وعرضها على شاشة تفهمها.']],
   [['A store that will not fall over', 'متجر لا يقع'], ['Thousands of products, several branches, one stock count. We test it under load before your customers do.', 'آلاف المنتجات وعدة فروع ومخزون واحد. نختبره تحت الضغط قبل أن يختبره عملاؤك.']],
@@ -61,6 +61,10 @@ ${facts(h, c)}
 export { DEMO } from './samples.mjs';
 export const FAQ = [
   [['How much does it cost?', 'كم التكلفة؟'], ['The price page gives you an estimate in under a minute. After we read your brief you get a fixed price for a written scope, before any work starts.', 'صفحة السعر تعطيك تقديرًا في أقل من دقيقة. وبعد قراءة ملخّصك تحصل على سعر ثابت لنطاق مكتوب قبل بدء أي عمل.']],
+  [['How many languages can my website have?', 'كم لغة؟'], ['As many as your customers speak. Two is common, forty is fine. Every word, button and email is translated, and languages that read right to left get their own layout.', 'أي عدد من اللغات.']],
+  [['Can you build a system for my kind of business?', 'هل تبنون أي نظام؟'], ['Yes, whatever the business is. We start from how your work moves today and build the system around it, on Odoo or written for you.', 'نعم، أي نظام.']],
+  [['Can AI do the whole job?', 'هل ينفذ الذكاء الاصطناعي المهمة كاملة؟'], ['Yes. We make websites, content, answers to customers and reports with AI from start to finish. A person checks the work before it reaches you.', 'نعم، مع مراجعة إنسان.']],
+  [['How many changes can I ask for?', 'كم تعديلًا؟'], ['As many as you like until handover. The end date is in writing and does not move, and a whole new part is priced on its own.', 'أي عدد حتى التسليم.']],
   [['How do payments work?', 'كيف يتم الدفع؟'], ['40% to start, 30% when you approve the preview and 30% at handover.', '٤٠٪ للبدء و٣٠٪ عند اعتماد المعاينة و٣٠٪ عند التسليم.']],
   [['Shopify or WordPress?', 'Shopify أم WordPress؟'], ['Shopify if selling is the whole point and you want less to look after. WordPress if you publish a lot or need unusual pages. We have built with both and will tell you which one we would pick for you.', 'Shopify إذا كان البيع هو الهدف وتريد صيانة أقل. وWordPress إذا كنت تنشر كثيرًا أو تحتاج صفحات غير معتادة. بنينا بالاثنين وسنخبرك أيهما نختار لك.']],
   [['Do you work with Odoo, or another platform?', 'هل تعملون على أودو أو منصة أخرى؟'], ['Both. We build Odoo websites and full Odoo systems, and we work on any other platform too: Shopify, WordPress, WooCommerce, Webflow, Salla or code written for you.', 'نعم. نبني مواقع وأنظمة أودو كاملة، ونعمل على أي منصة أخرى.']],
@@ -90,7 +94,7 @@ export const Q = [
   [2, ['Can a stranger tell what you sell from the first screen?', 'هل يفهم شخص غريب ما تبيعه من أول شاشة؟'], ['Rewrite the first screen: what it is, who it is for, what to do next.', 'أعد كتابة الشاشة الأولى: ما هو، ولمن، وما الخطوة التالية.']],
   [2, ['Can you call, message or buy with one thumb on a phone?', 'هل تستطيع الاتصال أو المراسلة أو الشراء بإبهام واحد؟'], ['Put the main action where a thumb reaches, on every page.', 'ضع الإجراء الرئيسي في متناول الإبهام في كل صفحة.']],
   [2, ['Search your business name. Is your own site the first result, with a sensible description?', 'ابحث عن اسم نشاطك. هل موقعك أول نتيجة وبوصف مفهوم؟'], ['Write proper page titles and descriptions, and register the site with Google Search Console.', 'اكتب عناوين الصفحات وأوصافها جيدًا، وسجّل الموقع في Google Search Console.']],
-  [2, ['If you have Arabic and English, is every page complete in both?', 'إن كان لديك عربي وإنجليزي، فهل كل صفحة مكتملة باللغتين؟'], ['Finish the second language or remove it. Half a translation costs trust.', 'أكمل اللغة الثانية أو أزلها. نصف الترجمة يفقدك الثقة.']],
+  [2, ['If your site has more than one language, is every page complete in all of them?', 'إن كان لديك عربي وإنجليزي، فهل كل صفحة مكتملة باللغتين؟'], ['Finish every language or remove it. Half a translation costs trust.', 'أكمل اللغة الثانية أو أزلها. نصف الترجمة يفقدك الثقة.']],
   [2, ['Is there a backup from this month that you could restore?', 'هل توجد نسخة احتياطية من هذا الشهر يمكنك استعادتها؟'], ['Set up automatic backups and restore one as a test.', 'فعّل النسخ الاحتياطي التلقائي وجرّب استعادة نسخة.']],
   [1, ['Is there any leftover template text, an old offer or a broken picture?', 'هل الموقع خالٍ من نصوص القالب والعروض القديمة والصور المعطّلة؟'], ['Read every page once and remove what is not yours.', 'اقرأ كل صفحة مرة وأزل ما ليس لك.']],
 ];

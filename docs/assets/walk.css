@@ -37,3 +37,4 @@ html:has(.walk.on){scroll-behavior:auto}
 
 /* the signs answer the mouse: the one under it slides out the way it points and lights up a little (the owner asked for this on 2026-12-27; the swing is in press.js) */
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.post li:hover a{translate:22px 0;rotate:0deg}}@media (hover:hover){.post li:hover a:not([aria-current]){background-image:linear-gradient(#FFE9AE,#FFE9AE),url(scene/plank.webp);background-blend-mode:multiply;-webkit-mask:url(scene/plank.webp) 0 0/100% 100% no-repeat;mask:url(scene/plank.webp) 0 0/100% 100% no-repeat;background-size:100% 100%}}
+@media (min-width:901px) and (max-width:1199px){.on .say :is(h1,h2){font-size:clamp(20px,2.7vw,30px)!important}}

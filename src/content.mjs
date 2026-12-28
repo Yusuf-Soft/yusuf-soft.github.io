@@ -27,7 +27,7 @@ export const nav = [
 // Each service has a working sample on the services page (see src/pages.mjs and src/demos.js). `near` lists buildings on the street.
 export const services = [
   { id: 'stores', name: ['Online stores', 'المتاجر الإلكترونية'], near: ['alamein', 'flaunt', 'alma'],
-    line: ['Shops people can finish buying from, on a phone, in Arabic or English.', 'متاجر يكمل فيها الناس الشراء من الهاتف بالعربية أو الإنجليزية.'],
+    line: ['Shops people can finish buying from, on a phone, in any language.', 'متاجر يكمل فيها الناس الشراء من الهاتف بالعربية أو الإنجليزية.'],
     body: ['We build on Shopify, WooCommerce, Odoo or whatever your team can run without calling us. Try this one: buy something and watch what happens on both sides of the counter.', 'نبني على Shopify أو WooCommerce، أيهما يستطيع فريقك إدارته دون الرجوع إلينا. جرّب هذا المتجر: اشترِ شيئًا وشاهد ما يحدث على جانبي الكاونتر.'] },
   { id: 'websites', name: ['Company websites', 'مواقع الشركات'], near: ['sakkary1958', 'hoffen', 'cxperts'],
     line: ['Sites that turn a visitor into a request on the right desk.', 'مواقع تحوّل الزائر إلى طلب على المكتب الصحيح.'],
@@ -35,9 +35,12 @@ export const services = [
   { id: 'booking', name: ['Booking and courses', 'الحجز والدورات'], near: ['razways', 'edugistics', 'nouran'],
     line: ['Calendars, seats and enrolment that cannot be sold twice.', 'مواعيد ومقاعد وتسجيل لا يُباع مرتين.'],
     body: ['For clinics, schools, trips and coaches. Take a seat below, then try to take the last one twice.', 'للعيادات والمدارس والرحلات والمدربين. احجز مقعدًا بالأسفل ثم حاول حجز المقعد الأخير مرتين.'] },
-  { id: 'systems', name: ['Odoo, systems and automation', 'الأنظمة والأتمتة'], near: ['ads-reporting', 'myfinance', 'csog'],
-    line: ['Full Odoo systems, reports and AI tools that take the copying out of the week.', 'أودو وتقارير وأدوات ذكاء اصطناعي توفّر عليك النقل اليدوي كل أسبوع.'],
-    body: ['We look for the task someone repeats every week and make it run by itself, with a person still in charge of decisions. Put in your own numbers to see what that task costs today.', 'نبحث عن المهمة التي يكررها شخص كل أسبوع ونجعلها تسير وحدها، وتبقى القرارات لإنسان. اكتب أرقامك لترى كم تكلفك هذه المهمة اليوم.'] },
+  { id: 'systems', name: ['Any system or automation', 'الأنظمة والأتمتة'], near: ['ads-reporting', 'myfinance', 'csog'],
+    line: ['Any system a company needs, on Odoo or written for you, that takes the copying out of the week.', 'أودو وتقارير وأدوات ذكاء اصطناعي توفّر عليك النقل اليدوي كل أسبوع.'],
+    body: ['Sales, stock, patients, students, staff, machines: if your business runs on it, we can build the system for it. We start with the task someone repeats every week and make it run by itself, with a person still in charge of decisions. Put in your own numbers to see what that task costs today.', 'نبحث عن المهمة التي يكررها شخص كل أسبوع ونجعلها تسير وحدها، وتبقى القرارات لإنسان. اكتب أرقامك لترى كم تكلفك هذه المهمة اليوم.'] },
+  { id: 'ai', name: ['Made with AI, start to finish', 'معمول بالكامل بالذكاء الاصطناعي'], near: ['myfinance', 'ads-reporting'],
+    line: ['Whole jobs done by AI from the first step to the last, checked by a person before they reach you.', 'مهام كاملة ينفذها الذكاء الاصطناعي من أولها لآخرها ويراجعها إنسان.'],
+    body: ['Websites, posts, pictures, films, translations, answers to customers, reports. Tell us the result you want and AI does every step of it. We build it, watch it and check the work before it reaches you. Give it a job below.', 'مواقع ومنشورات وصور وترجمة وردود وتقارير. قل لنا النتيجة التي تريدها وينفذ الذكاء الاصطناعي كل خطوة.'] },
   { id: 'care', name: ['Care and search', 'المتابعة والظهور في البحث'], near: ['bostonpharma', 'bostongroup', 'twoemms'],
     line: ['Updates, backups, fixes and search work after launch.', 'تحديثات ونسخ احتياطي وإصلاحات وتحسين للبحث بعد الإطلاق.'],
     body: ['Sites break quietly: a form stops sending, a page slows down, a domain expires. We look after sites we built and sites we did not. Start with the ten things you can check yourself.', 'تتعطل المواقع بهدوء: نموذج يتوقف عن الإرسال أو صفحة تبطؤ أو نطاق ينتهي. نتابع المواقع التي بنيناها والتي لم نبنها. ابدأ بعشرة أشياء تفحصها بنفسك.'] },
@@ -74,7 +77,7 @@ export const projects = [
 export const steps = [
   { id: 'understand', art: 'scribble', name: ['Understand', 'نفهم'], body: ['You tell us what is slow, missing or broken. We ask until we can describe the problem back to you in a paragraph you agree with.', 'تخبرنا بما هو بطيء أو ناقص أو معطّل. نسأل حتى نستطيع وصف المشكلة لك في فقرة توافق عليها.'], out: ['A one-page brief', 'ملخّص من صفحة واحدة'] },
   { id: 'plan', art: 'bulb', name: ['Plan', 'نخطط'], body: ['We write down what will be built, what will not, the price and the dates. Work starts after you approve it in writing.', 'نكتب ما سيُبنى وما لن يُبنى والسعر والمواعيد. يبدأ العمل بعد موافقتك كتابةً.'], out: ['A proposal with a fixed scope', 'عرض بنطاق محدد'] },
-  { id: 'build', art: 'window', name: ['Build', 'نبني'], body: ['You get a private link early and watch it grow. Changes to the plan are priced before they are made, so you always know the cost first.', 'تحصل على رابط خاص مبكرًا وتتابع البناء. أي تغيير في الخطة يُسعَّر قبل تنفيذه حتى تعرف التكلفة أولًا.'], out: ['A preview you can open any time', 'معاينة تفتحها في أي وقت'] },
+  { id: 'build', art: 'window', name: ['Build', 'نبني'], body: ['You get a private link early and watch it grow. Ask for as many changes as you like until handover. The end date does not move, and a whole new part gets its own price first.', 'تحصل على رابط خاص مبكرًا وتتابع البناء. أي تغيير في الخطة يُسعَّر قبل تنفيذه حتى تعرف التكلفة أولًا.'], out: ['A preview you can open any time', 'معاينة تفتحها في أي وقت'] },
   { id: 'check', art: 'face', name: ['Check', 'نفحص'], body: ['We test every page and flow on phone and desktop, by keyboard, in every language you asked for, and with wrong input.', 'نختبر كل صفحة ومسار على الهاتف والكمبيوتر وبلوحة المفاتيح وبكل لغة طلبتها ومع المدخلات الخاطئة.'], out: ['A completed checklist', 'قائمة فحص مكتملة'] },
   { id: 'handover', art: 'rocket', name: ['Hand over', 'نسلّم'], body: ['The code, accounts and written guides move to you. After final payment it is yours, and another developer could take it from there.', 'ينتقل إليك الكود والحسابات والأدلة المكتوبة. بعد السداد النهائي يصبح ملكك ويستطيع أي مطوّر آخر أن يكمل منه.'], out: ['Everything in your name', 'كل شيء باسمك'] },
 ];

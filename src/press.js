@@ -59,6 +59,8 @@
     robot(S) {
       const e = S.cut([[0, 0], [100, 0], [100, 91], [0, 91]], [47, 88]); [[29.6, 59.4], [63.6, 58.4]].forEach(([x, y]) => { S.lid(x, y, 7, 6.6, 2, 260); e.append(S.el.lastChild); }); const g = S.dot(47, 6, 5.4, SUN, undefined, 0); e.append(g); S.go(g, [0, 1, 0, 1, 0, 1, 0].map(opacity => ({ opacity })), { duration: 1100, fill: 'both' }); S.go(e, rot(0, -11, 10, -7, 5, 0), { duration: 1100 }); S.rays(47, 6, 9, 20, 7, 640);
     },
+    // it draws a line under itself, then taps twice
+    pencil(S) { S.el.style.transformOrigin = '50% 50%'; S.go(S.el, [[0, 0], [-14, -9], [10, -6], [-10, -9], [8, -5], [0, 3], [0, -4], [0, 0]].map(([x, r]) => ({ transform: `translateX(${x * S.w / 100}px) rotate(${r}deg)` })), { duration: 900 }); const l = S.add({ left: '12%', top: '98%', width: '76%', height: Math.max(3, S.w * .05) + 'px', background: SUN, borderRadius: '9px', transformOrigin: '0 50%' }); S.go(l, [{ transform: 'scaleX(0)', opacity: 1 }, { transform: 'scaleX(1)', opacity: 1, offset: .7 }, { transform: 'scaleX(1)', opacity: 0 }], { duration: 1000, fill: 'both' }); },
     // it takes a hit and turns once
     shield(S) { S.go(S.el, [{ transform: 'perspective(500px) rotateY(0) scale(1)' }, { transform: 'perspective(500px) rotateY(180deg) scale(1.1)', offset: .5 }, { transform: 'perspective(500px) rotateY(360deg) scale(1)' }], { duration: 800 }); S.rays(50, 48, 52, 72, 10, 620); },
     // work starts on the empty land

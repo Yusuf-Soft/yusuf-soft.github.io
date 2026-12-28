@@ -1,15 +1,17 @@
 // Renting or owning, and the pretend trip paid in parts. Nothing here is sent or saved.
 (() => {
-  const egp = n => 'EGP ' + Math.round(n).toLocaleString('en'), usd = n => '$' + n.toLocaleString('en'), DAY = 864e5;
+  const M = window.ysMoney, egp = n => M.fmt(Math.round(n)), usd = n => '$' + n.toLocaleString('en'), DAY = 864e5;
   document.querySelectorAll('[data-oc]').forEach(box => {
     const q = s => box.querySelector(s), v = k => { const e = q(`[data-k=${k}]`); return e.type === 'checkbox' ? e.checked : Math.max(0, +e.value || 0); };
     const draw = () => {
-      const y = v('years'), a = v('month') * 12 + v('sales') * v('cut') / 100, b = v('run') + (v('care') ? +box.dataset.care * 12 : 0), rent = a * y, own = v('build') + b * y, top = Math.max(rent, own, 1);
+      const y = v('years'), a = v('month') * 12 + v('sales') * v('cut') / 100, b = v('run') + (v('care') ? M.conv(+box.dataset.care) * 12 : 0), rent = a * y, own = v('build') + b * y, top = Math.max(rent, own, 1);
       q('[data-y]').textContent = y + (y === 1 ? ' year' : ' years'); q('[data-rent]').textContent = egp(rent); q('[data-own]').textContent = egp(own); q('[data-br]').style.width = rent / top * 100 + '%'; q('[data-bo]').style.width = own / top * 100 + '%';
       const back = a > b ? Math.ceil(v('build') / (a - b) * 12) : 0, when = back < 24 ? `${back} month${back === 1 ? '' : 's'}` : `${Math.floor(back / 12)} years${back % 12 ? ` and ${back % 12} month${back % 12 === 1 ? '' : 's'}` : ''}`;
       q('[data-say]').textContent = !back ? 'On these numbers renting costs less. Keep the subscription, unless it cannot do what you need.' : rent > own ? `Your own system pays for itself in ${when}. After ${y === 1 ? 'a year' : y + ' years'} you have kept ${egp(rent - own)}.` : `Your own system pays for itself in ${when}. Before that, renting costs less.`;
     };
-    box.addEventListener('input', draw); draw();
+    // The example numbers follow the currency until the visitor types their own.
+    const ex = [...box.querySelectorAll('[data-dol]')], turn = () => { ex.forEach(i => { if (!i.dataset.typed) i.value = M.conv(+i.dataset.dol); }); draw(); };
+    box.addEventListener('input', e => { if (e.target.dataset.dol) e.target.dataset.typed = 1; draw(); }); document.addEventListener('ys-cur', turn); turn();
   });
 
   document.querySelectorAll('[data-pp]').forEach(box => {
