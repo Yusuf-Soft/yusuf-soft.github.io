@@ -31,14 +31,13 @@
     if (ac.state !== 'running') return show(); ramp(master.gain, 1, .5); show(); return load();
   };
   const play = (k, v = 1, wait = 0) => { if (!on || !reel || ac.state !== 'running') return; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = reel; g.gain.value = v; s.connect(g).connect(touch); s.start(ac.currentTime + wait, onset[k], J.touch[k][1] - (onset[k] - J.touch[k][0])); root.dataset.heard = k; };
-  // each press is the next note of the bar that is playing, so the visitor always plays in tune
-  const sing = v => { if (!J) return; const now = (Date.now() - +get(sessionStorage, 'ys-t0')) / 1000 % J.loop, set = J.fit[Math.floor(now / J.bar) % J.fit.length]; note = (note + 1) % set.length; play(set[note], v); };
-  const WHAT = [['[data-snd]', 0], ['[data-tuk]', 'horn'], ['[data-send],[href^="mailto:"]', 'send'], ['input[type=checkbox],input[type=radio],label,select,summary,.menu-btn', 'tick'], ['a[data-need],[data-kind],[data-idea],.btn,.bld,button', 'sing'], ['a[href]', 'stroke']];
-  d.addEventListener('click', e => { if (!e.isTrusted || !on) return; const h = WHAT.find(w => e.target.closest?.(w[0])); if (!h || !h[1]) return; const t = performance.now(); if (t - last < 45) return; last = t; h[1] === 'sing' ? sing(.8) : play(h[1], .8); }, true);
+  // a press is a fingertip on wood, never a note: three of them in turn, so it does not sound like a machine
+  const tap = v => { note = note % 3 + 1; play('tap' + note, v); };
+  const WHAT = [['[data-snd]', 0], ['[data-tuk]', 'horn'], ['[data-send],[href^="mailto:"]', 'send'], ['input[type=checkbox],input[type=radio],label,select,summary,.menu-btn', 'tick'], ['a[data-need],[data-kind],[data-idea],.btn,.bld,button,a[href]', 'tap']];
+  d.addEventListener('click', e => { if (!e.isTrusted || !on) return; const h = WHAT.find(w => e.target.closest?.(w[0])); if (!h || !h[1]) return; const t = performance.now(); if (t - last < 45) return; last = t; h[1] === 'tap' ? tap(.8) : play(h[1], .8); }, true);
   d.addEventListener('ys-door', () => { play('door', 1); put(sessionStorage, 'ys-inside', '1'); if (tone && ac.state === 'running') ramp(tone.frequency, 260, .8); });
-  d.addEventListener('input', e => { if (e.isTrusted && e.target.matches?.('input[type=text],input[type=url],input[type=tel],input[type=email],textarea,input:not([type])')) { const t = performance.now(); if (t - last > 60) { last = t; play('tick', .28); } } });
   addEventListener('toggle', e => { if (e.target.tagName === 'DETAILS' && e.target.open) play('page', .7); }, true);
-  btns.forEach(b => b.addEventListener('click', () => { const live = on && ac?.state === 'running'; on = !live; put(localStorage, 'ys-sound', on ? 'on' : 'off'); if (on) { start().then(() => sing(.8)); } else { ramp(master.gain, 0, .25); setTimeout(() => { if (!on) ac.suspend(); }, 350); show(); } }));
+  btns.forEach(b => b.addEventListener('click', () => { const live = on && ac?.state === 'running'; on = !live; put(localStorage, 'ys-sound', on ? 'on' : 'off'); if (on) { start().then(() => tap(.8)); } else { ramp(master.gain, 0, .25); setTimeout(() => { if (!on) ac.suspend(); }, 350); show(); } }));
   const first = e => { if (e.target.closest?.('[data-snd]')) return; if (ac?.state === 'running') return stop(); start().then(() => { if (ac?.state === 'running') stop(); }); }, stop = () => ['pointerup', 'keydown'].forEach(n => removeEventListener(n, first, true)); ['pointerup', 'keydown'].forEach(n => addEventListener(n, first, true));
   let due = 0; addEventListener('scroll', () => { if (!due && layers) due = setTimeout(() => { due = 0; mix(1.6); }, 250); }, { passive: true });
   d.addEventListener('visibilitychange', () => { if (!ac || !on) return; if (d.hidden) ac.suspend(); else ac.resume().then(show, () => {}); });
