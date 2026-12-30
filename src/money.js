@@ -1,6 +1,6 @@
 // Prices are set once, in US dollars (prices.mjs). This shows them in the visitor's own currency, on every page, and lets them choose another.
 // The rates are our own copy (rates.mjs refreshes it), so nobody else is asked anything. It also runs two small things prices need: the language counter and the questions behind the "?".
-import R from './rates.json'; import { WHY } from './why.mjs';
+import R from './rates.json'; import { WHY, SAID } from './why.mjs';
 (() => {
   const d = document, KEY = 'ys-cur', has = c => Object.hasOwn(R.rates, c), all = s => [...d.querySelectorAll(s)]; let cur;
   const near = () => { try { const z = Intl.DateTimeFormat().resolvedOptions().timeZone; return Object.keys(R.zones).find(c => R.zones[c].split(' ').includes(z)) || 'USD'; } catch { return 'USD'; } };
@@ -41,7 +41,7 @@ import R from './rates.json'; import { WHY } from './why.mjs';
   d.addEventListener('click', e => {
     const b = e.target.closest?.('[data-why]'); if (!b) return; if (!box) {
       box = el('dialog', '', 'why'); box.setAttribute('aria-labelledby', 'why-h'); const h = el('h2', 'Questions about the price'), x = el('button', 'Close', 'btn ink'), top = el('header'); h.id = 'why-h'; x.type = 'button'; x.addEventListener('click', () => box.close()); top.append(h, x);
-      box.append(top, ...WHY.map(([q, a, list], i) => { const w = el('details'), s = el('summary', q); w.open = !i; w.append(s, el('p', a)); if (list) { const u = el('ul', '', 'ticks'); u.append(...list.map(l => el('li', l))); w.append(u); } return w; }));
+      box.append(top, ...WHY.map(([q, a, list], i) => { const w = el('details'), s = el('summary', q); w.open = !i; w.append(s, el('p', a)); if (list) { const u = el('ul', '', 'ticks'); u.append(...list.map(l => el('li', l))); w.append(u); } if (!i) { const c = el('blockquote', '', 'said'), g = el('a', SAID.go, 'link'); g.href = new URL('../' + SAID.to, document.querySelector('script[src*="money.js"]').src).href; c.append(el('p', SAID.q), el('footer', SAID.by + '. '), g); w.append(c); } return w; }));
       box.addEventListener('click', e => { if (e.target === box) box.close(); });
     }
     d.body.append(box); box.showModal();

@@ -28,7 +28,7 @@
     if (!on || quiet()) return;
     if (!ac) { ac = new AC({ latencyHint: 'interactive' }); master = ac.createGain(); master.gain.value = 0; tone = ac.createBiquadFilter(); tone.type = 'lowpass'; tone.Q.value = .4; tone.frequency.value = 9000; const music = ac.createGain(), lim = ac.createDynamicsCompressor(); music.gain.value = .5; touch = ac.createGain(); touch.gain.value = .55; lim.threshold.value = -10; lim.ratio.value = 6; tone.connect(music).connect(master); touch.connect(master); master.connect(lim).connect(ac.destination); ac.onstatechange = show; }
     try { await Promise.race([ac.resume(), new Promise(r => setTimeout(r, 400))]); } catch { /* waits for a press */ }
-    if (ac.state !== 'running') return show(); ramp(master.gain, 1, .5); show(); return load();
+    if (ac.state !== 'running') return show(); ramp(master.gain, hushed ? 0 : 1, .5); show(); return load();
   };
   const play = (k, v = 1, wait = 0) => { if (!on || !reel || ac.state !== 'running') return; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = reel; g.gain.value = v; s.connect(g).connect(touch); s.start(ac.currentTime + wait, onset[k], J.touch[k][1] - (onset[k] - J.touch[k][0])); root.dataset.heard = k; };
   // a press is a fingertip on wood, never a note: three of them in turn, so it does not sound like a machine
@@ -40,6 +40,7 @@
   btns.forEach(b => b.addEventListener('click', () => { const live = on && ac?.state === 'running'; on = !live; put(localStorage, 'ys-sound', on ? 'on' : 'off'); if (on) { start().then(() => tap(.8)); } else { ramp(master.gain, 0, .25); setTimeout(() => { if (!on) ac.suspend(); }, 350); show(); } }));
   const first = e => { if (e.target.closest?.('[data-snd]')) return; if (ac?.state === 'running') return stop(); start().then(() => { if (ac?.state === 'running') stop(); }); }, stop = () => ['pointerup', 'keydown'].forEach(n => removeEventListener(n, first, true)); ['pointerup', 'keydown'].forEach(n => addEventListener(n, first, true));
   let due = 0; addEventListener('scroll', () => { if (!due && layers) due = setTimeout(() => { due = 0; mix(1.6); }, 250); }, { passive: true });
+  let hushed = false; d.addEventListener('ys-hush', e => { hushed = e.detail; if (master) ramp(master.gain, hushed ? 0 : 1, .5); }); // somebody is speaking on the page
   d.addEventListener('visibilitychange', () => { if (!ac || !on) return; if (d.hidden) ac.suspend(); else ac.resume().then(show, () => {}); });
   addEventListener('pageshow', e => { if (e.persisted && layers) mix(1); }); if (get(sessionStorage, 'ys-t0') && on && navigator.userActivation?.hasBeenActive !== false) start(); show();
 })();

@@ -1,5 +1,7 @@
 // The questions behind the small "?" under a price. Shown in a window by money.js; the first two are also on the answers page (seo.mjs).
 import { VALID_DAYS } from './prices.mjs';
+// one sentence from a client under the first answer; her whole message is on work/razways
+export const SAID = { q: 'He listens. He understands what you need, then he brings you advice and ideas that may never have crossed your mind.', by: 'Razanne, founder of RazWays', go: 'Hear her say it', to: 'work/razways/#her' };
 export const WHY = [
   ['Why do you cost more than others?', 'Because of what is inside the price. Put our list beside the cheaper one and compare them line by line.', [
     'As many changes as you like, from the first day until handover',

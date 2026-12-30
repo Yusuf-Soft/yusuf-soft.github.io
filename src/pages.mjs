@@ -37,6 +37,7 @@ export const hard = h => { const { t, to } = h; return `<section class="hard lid
 const KIND = c => c.d === 'night' ? 'tools' : ['shop', 'food'].includes(c.like) ? 'stores' : ['school', 'clinic', 'trip'].includes(c.like) ? 'booking' : 'websites';
 export const directory = h => { const F = [['all', 'All'], ['stores', 'Online stores'], ['websites', 'Company websites'], ['booking', 'Booking and courses'], ['tools', 'Our own tools']], n = k => k === 'all' ? clients.length : clients.filter(c => KIND(c) === k).length; return `<section class="allw" id="directory"><div class="wrap"><h2>All ${clients.length} projects</h2><div class="pick" role="group" aria-label="Show">${F.map(([k, l], i) => `<button type="button" data-kind="${k}" aria-pressed="${!i}">${l} <span>${n(k)}</span></button>`).join('')}</div><ul class="doors many">${clients.map(c => `<li data-k="${KIND(c)}">${standing(h, c)}<p><b>${h.t(c.name)}</b>${h.t(c.what)}</p></li>`).join('')}</ul></div></section>`; };
 
+import { her } from './her.mjs';
 // ---------- inside a building ----------
 export function inside(h, c) {
   const { t, to, asset } = h, n = clients.indexOf(c), nx = clients[(n + 1) % clients.length], who = ['hello', 'coffee', 'stand'][n % 3], phone = c.steps.find(s => isPhone(s[0])), desk = c.steps.filter(s => !isPhone(s[0])), word = c.steps[0][0] === 't', job = projects.find(p => p.id === c.id && !c.url?.includes('razways'));
@@ -47,7 +48,7 @@ ${phone ? `<div class="hand"><img src="${asset(`shots/${pic(c, phone[0])}.webp`)
 ${c.steps.map(s => `<div class="beat" data-p="${isPhone(s[0]) ? 'phone' : pic(c, s[0])}"><div class="say"><h2>${t(s[1])}</h2><p>${t(s[2])}</p></div></div>`).join('')}</div></section>
 ${c.id === 'myfinance' ? myfinance(h) : ''}
 ${job ? `<section class="job"><div class="wrap"><h2>${t('What it had to fix', 'المشكلة التي حلّها')}</h2><div><p class="big">${t(job.problem)}</p><ul class="ticks">${job.did.map(d => `<li>${t(d)}</li>`).join('')}</ul></div></div></section>` : ''}
-${c.id === 'razways' ? behind(h) : ''}
+${c.id === 'razways' ? her(h) + behind(h) : ''}
 ${features(h, c) || ideas(h, c)}
 ${visit(h, c)}
 ${c.id === 'myfinance' ? '' : yours(h, c)}
